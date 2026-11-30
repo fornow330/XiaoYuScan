@@ -1,6 +1,6 @@
 {
-  "versionCode": 60,
-  "versionName": "1.9.18",
-  "notes": "1. 新增「打印指定页」，可直接只打某几页\n2. 文档列表空态区分「还没文档」和「搜索没命中」，可一键清空搜索\n3. 缩略图缓存键复用 mtime 缓存，减少重复 stat\n4. 非多选模式不再每次刷新构建 id 集合",
-  "downloadUrl": "https://my.feishu.cn/file/QD4EbQlu3oZcHwxRjChcOYSKn1d"
+  "versionCode": 61,
+  "versionName": "1.9.19",
+  "notes": "1. 工具页处理失败不再一直转圈，会提示原因\n2. 转 Excel 的帮助文案改成「优先 xlsx、纯文本退回 CSV」\n3. 文本类保存（xlsx/docx 写盘）挪到后台线程\n4. 相机页帧签名复用位图与数组，去掉每帧分配\n5. 取景提示语没变时不再重复 setText\n6. 导出文件名统一净化（/ : * 等字符替换、限长 60）\n102 个用例全绿",
+  "downloadUrl": "https://my.feishu.cn/file/RDw0bJfOJo1dO6x2iNBcQNXanCg"
 }
