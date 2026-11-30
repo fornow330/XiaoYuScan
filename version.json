@@ -1,6 +1,6 @@
 {
-  "versionCode": 59,
-  "versionName": "1.9.17",
-  "notes": "1. 私密文档列表不再显示真缩略图，改锁占位；预加载也跳过\n2. 导出图片支持页码范围（上次填的值会记住）\n98 个用例全绿",
-  "downloadUrl": "https://my.feishu.cn/file/TCDnbJcLzoFAehxpsbPcw7PonVg"
+  "versionCode": 60,
+  "versionName": "1.9.18",
+  "notes": "1. 新增「打印指定页」，可直接只打某几页\n2. 文档列表空态区分「还没文档」和「搜索没命中」，可一键清空搜索\n3. 缩略图缓存键复用 mtime 缓存，减少重复 stat\n4. 非多选模式不再每次刷新构建 id 集合",
+  "downloadUrl": "https://my.feishu.cn/file/QD4EbQlu3oZcHwxRjChcOYSKn1d"
 }
