@@ -1,6 +1,6 @@
 {
-  "versionCode": 61,
-  "versionName": "1.9.19",
-  "notes": "1. 工具页处理失败不再一直转圈，会提示原因\n2. 转 Excel 的帮助文案改成「优先 xlsx、纯文本退回 CSV」\n3. 文本类保存（xlsx/docx 写盘）挪到后台线程\n4. 相机页帧签名复用位图与数组，去掉每帧分配\n5. 取景提示语没变时不再重复 setText\n6. 导出文件名统一净化（/ : * 等字符替换、限长 60）\n102 个用例全绿",
-  "downloadUrl": "https://my.feishu.cn/file/RDw0bJfOJo1dO6x2iNBcQNXanCg"
+  "versionCode": 62,
+  "versionName": "1.9.20",
+  "notes": "1. 裁剪页「完成」防连点，同一页不会再被加两遍；处理失败可重试\n2. 批注保存防连点\n3. 首页最近扫描列表没变不再重建\n4. 文档列表页签监听只注册一次\n5. 删文档不再清空全部缩略图（只淘汰被删的那份）\n6. 更新检查跳过没有 downloadUrl 的无效清单\n7. 分享前确认文件还在，缓存被清时给出提示而不是闪退\n102 个用例全绿",
+  "downloadUrl": "https://my.feishu.cn/file/VEf5b4zEHoT4iixKlaRcKSvBnog"
 }
