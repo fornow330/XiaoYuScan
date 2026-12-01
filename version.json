@@ -1,6 +1,6 @@
 {
-  "versionCode": 63,
-  "versionName": "1.9.21",
-  "notes": "1. 快门加异常保护，相机被系统抢占后快门不会再卡死\n2. 相册批量导入结束时页面已退出就不再弹提示/跳转\n3. 复制页面改用局部刷新，不再整页 recreate\n4. 文档页切回来页面没变就不重新刷列表\n5. 导出 PDF 记住上次填的页码范围\n6. 重命名限长 40 字\n7. 取景覆盖层复用 RectF，去掉逐帧分配\n102 个用例全绿",
-  "downloadUrl": "https://my.feishu.cn/file/OyhKbfhV3oNdkaxUh6icKHcgn6f"
+  "versionCode": 64,
+  "versionName": "1.9.22",
+  "notes": "1. 裁剪页拖角加保护：把角拖过对角线时自动退回上一位置，不再拖出自交四边形\n2. 裁剪框绘制改为复用缓冲，拖动时不再逐帧分配\n3. 自动命名的文档不再重名，同一分钟连扫会加序号\n4. 新增凸四边形判定与命名查重测试（109 个用例）",
+  "downloadUrl": "https://my.feishu.cn/file/TERJbJr8xoYQfSxPs4ScMccSntc"
 }
