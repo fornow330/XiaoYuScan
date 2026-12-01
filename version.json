@@ -1,6 +1,6 @@
 {
-  "versionCode": 64,
-  "versionName": "1.9.22",
-  "notes": "1. 裁剪页拖角加保护：把角拖过对角线时自动退回上一位置，不再拖出自交四边形\n2. 裁剪框绘制改为复用缓冲，拖动时不再逐帧分配\n3. 自动命名的文档不再重名，同一分钟连扫会加序号\n4. 新增凸四边形判定与命名查重测试（109 个用例）",
-  "downloadUrl": "https://my.feishu.cn/file/TERJbJr8xoYQfSxPs4ScMccSntc"
+  "versionCode": 65,
+  "versionName": "1.9.23",
+  "notes": "1. 页面长按菜单新增「从这里插入一页」：从相库选图，自动裁边后插到当前页前面\n2. 导出 PDF 后的对话框加了「打开」，可直接用系统 PDF 阅读器查看\n3. 新增插入页保持顺序的单测（110 个用例全绿）",
+  "downloadUrl": "https://my.feishu.cn/file/ZXDobon2Yo8vXDxpt0ecyHt7nof"
 }
