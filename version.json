@@ -1,6 +1,6 @@
 {
-  "versionCode": 69,
-  "versionName": "1.9.27",
-  "notes": "1. 磁盘缩略图缓存加上限（24MB / 400 个），超了按最旧的删，冷启动先收一次\n2. 搜索支持引号短语：\"监理 日志\" 当一个整体查，不再被空格拆散\n3. 导出 xlsx 首行表头加粗，工作表名用「表格」并按 Excel 规则净化非法字符\n4. 启动时清掉写到一半的 index.json.tmp 残留\n5. 清缓存时同步清掉内存里的缩略图\n6. 批量导出进度写在转圈文案上，不再每份弹一次 toast\n7. 长图存相册失败会给出提示\n8. 新增缩略图限量、短语搜索、xlsx 样式、tmp 清理用例（131 个全绿）",
-  "downloadUrl": "https://my.feishu.cn/file/Fks3bG5kmovqZexh6nccGw7DnRd"
+  "versionCode": 70,
+  "versionName": "1.9.28",
+  "notes": "1. 相册批量导入改为隔几页落一次索引，导入几十张不再每页重写一遍\n2. 从文档页识别出的文字，导出 Word/TXT 直接用文档名命名\n3. 导出的 Word 加了行距与段后距，密排文字更好读\n4. 导出目录/缩略图缓存清理时跳过最近生成的文件，不再误删正在分享或正在显示的那份\n5. 签名、文字提取导出也纳入目录限量\n6. 新增导出限量、Word 排版、批量导入写盘用例（135 个全绿）",
+  "downloadUrl": "https://my.feishu.cn/file/FgNcbycJ7oMmCdxa7tfcJlMpnvd"
 }
