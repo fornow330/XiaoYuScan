@@ -1,6 +1,6 @@
 {
-  "versionCode": 65,
-  "versionName": "1.9.23",
-  "notes": "1. 页面长按菜单新增「从这里插入一页」：从相库选图，自动裁边后插到当前页前面\n2. 导出 PDF 后的对话框加了「打开」，可直接用系统 PDF 阅读器查看\n3. 新增插入页保持顺序的单测（110 个用例全绿）",
-  "downloadUrl": "https://my.feishu.cn/file/ZXDobon2Yo8vXDxpt0ecyHt7nof"
+  "versionCode": 66,
+  "versionName": "1.9.24",
+  "notes": "1. 缩略图新增磁盘缓存：冷启动/切回列表不再逐张解 2400px 原图\n2. 磁盘缩略图随页面替换、文档删除一起失效，不会读到旧图\n3. 新增缩略图磁盘缓存测试（112 个用例全绿）",
+  "downloadUrl": "https://my.feishu.cn/file/B6RDbQiUVonRFTxuCOxc8CfEnlc"
 }
