@@ -1,6 +1,6 @@
 {
-  "versionCode": 62,
-  "versionName": "1.9.20",
-  "notes": "1. 裁剪页「完成」防连点，同一页不会再被加两遍；处理失败可重试\n2. 批注保存防连点\n3. 首页最近扫描列表没变不再重建\n4. 文档列表页签监听只注册一次\n5. 删文档不再清空全部缩略图（只淘汰被删的那份）\n6. 更新检查跳过没有 downloadUrl 的无效清单\n7. 分享前确认文件还在，缓存被清时给出提示而不是闪退\n102 个用例全绿",
-  "downloadUrl": "https://my.feishu.cn/file/VEf5b4zEHoT4iixKlaRcKSvBnog"
+  "versionCode": 63,
+  "versionName": "1.9.21",
+  "notes": "1. 快门加异常保护，相机被系统抢占后快门不会再卡死\n2. 相册批量导入结束时页面已退出就不再弹提示/跳转\n3. 复制页面改用局部刷新，不再整页 recreate\n4. 文档页切回来页面没变就不重新刷列表\n5. 导出 PDF 记住上次填的页码范围\n6. 重命名限长 40 字\n7. 取景覆盖层复用 RectF，去掉逐帧分配\n102 个用例全绿",
+  "downloadUrl": "https://my.feishu.cn/file/OyhKbfhV3oNdkaxUh6icKHcgn6f"
 }
