@@ -1,6 +1,6 @@
 {
-  "versionCode": 68,
-  "versionName": "1.9.26",
-  "notes": "1. 表格识别定列重写：改为全体单元格左边界聚类，合并单元格/缩进不再让后面整份错位\n2. 表格整列全空自动剔除，纯文本才退回单列导出\n3. 相册同名文件自动改成 a(2).jpg，Android 7~9 上两份同名文档不再互相覆盖\n4. 长图拆成多张时改为「全部分享」，一次发完\n5. 导出目录只保留最近 20 份（PDF/长图/打印稿），不再无限堆积\n6. 插入页、复制页后列表自动滚到新页\n7. 新增表格还原与相册命名测试（124 个用例全绿）",
-  "downloadUrl": "https://my.feishu.cn/file/XYRebUAcPoXIg4xRsFBc7XlTnuc"
+  "versionCode": 69,
+  "versionName": "1.9.27",
+  "notes": "1. 磁盘缩略图缓存加上限（24MB / 400 个），超了按最旧的删，冷启动先收一次\n2. 搜索支持引号短语：\"监理 日志\" 当一个整体查，不再被空格拆散\n3. 导出 xlsx 首行表头加粗，工作表名用「表格」并按 Excel 规则净化非法字符\n4. 启动时清掉写到一半的 index.json.tmp 残留\n5. 清缓存时同步清掉内存里的缩略图\n6. 批量导出进度写在转圈文案上，不再每份弹一次 toast\n7. 长图存相册失败会给出提示\n8. 新增缩略图限量、短语搜索、xlsx 样式、tmp 清理用例（131 个全绿）",
+  "downloadUrl": "https://my.feishu.cn/file/Fks3bG5kmovqZexh6nccGw7DnRd"
 }
