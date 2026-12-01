@@ -1,6 +1,6 @@
 {
-  "versionCode": 66,
-  "versionName": "1.9.24",
-  "notes": "1. 缩略图新增磁盘缓存：冷启动/切回列表不再逐张解 2400px 原图\n2. 磁盘缩略图随页面替换、文档删除一起失效，不会读到旧图\n3. 新增缩略图磁盘缓存测试（112 个用例全绿）",
-  "downloadUrl": "https://my.feishu.cn/file/B6RDbQiUVonRFTxuCOxc8CfEnlc"
+  "versionCode": 67,
+  "versionName": "1.9.25",
+  "notes": "1. 长图页数过多时按高度自动拆成多张（每张 ≤6000px），不再整份缩小导致字变小\n2. 文档页、批量合并、批量导出图片三处长图都走分段，文件名带「第N张」\n3. 新增长图分段测试（116 个用例全绿）",
+  "downloadUrl": "https://my.feishu.cn/file/I6jSbwNVeoOCXoxyunscqJKWnQw"
 }
