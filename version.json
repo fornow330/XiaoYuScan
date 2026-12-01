@@ -1,6 +1,6 @@
 {
-  "versionCode": 67,
-  "versionName": "1.9.25",
-  "notes": "1. 长图页数过多时按高度自动拆成多张（每张 ≤6000px），不再整份缩小导致字变小\n2. 文档页、批量合并、批量导出图片三处长图都走分段，文件名带「第N张」\n3. 新增长图分段测试（116 个用例全绿）",
-  "downloadUrl": "https://my.feishu.cn/file/I6jSbwNVeoOCXoxyunscqJKWnQw"
+  "versionCode": 68,
+  "versionName": "1.9.26",
+  "notes": "1. 表格识别定列重写：改为全体单元格左边界聚类，合并单元格/缩进不再让后面整份错位\n2. 表格整列全空自动剔除，纯文本才退回单列导出\n3. 相册同名文件自动改成 a(2).jpg，Android 7~9 上两份同名文档不再互相覆盖\n4. 长图拆成多张时改为「全部分享」，一次发完\n5. 导出目录只保留最近 20 份（PDF/长图/打印稿），不再无限堆积\n6. 插入页、复制页后列表自动滚到新页\n7. 新增表格还原与相册命名测试（124 个用例全绿）",
+  "downloadUrl": "https://my.feishu.cn/file/XYRebUAcPoXIg4xRsFBc7XlTnuc"
 }
