@@ -1,6 +1,6 @@
 {
-  "versionCode": 70,
-  "versionName": "1.9.28",
-  "notes": "1. 相册批量导入改为隔几页落一次索引，导入几十张不再每页重写一遍\n2. 从文档页识别出的文字，导出 Word/TXT 直接用文档名命名\n3. 导出的 Word 加了行距与段后距，密排文字更好读\n4. 导出目录/缩略图缓存清理时跳过最近生成的文件，不再误删正在分享或正在显示的那份\n5. 签名、文字提取导出也纳入目录限量\n6. 新增导出限量、Word 排版、批量导入写盘用例（135 个全绿）",
-  "downloadUrl": "https://my.feishu.cn/file/FgNcbycJ7oMmCdxa7tfcJlMpnvd"
+  "versionCode": 71,
+  "versionName": "1.9.29",
+  "notes": "1. 列表日期分组去掉每份文档新建的 Calendar 与格式器，改用复用的一套\n2. 搜索命中的高亮片段按文档缓存，滑动时不再反复重算\n3. 列表内容没变化时不再整表重绘\n4. 删除页面改走 DocStore.removePage，带写锁、统一落盘\n5. 去掉和主题重复的根布局背景，消除多余的一层重绘\n6. 清理 23 个未使用资源；补 inputType、无障碍 performClick、小字号调到 11sp\n7. 无原图时隐藏「显示图片」按钮\n8. 新增日期分组边界用例（139 个全绿）",
+  "downloadUrl": "https://my.feishu.cn/file/KHBGbsgx2obuwVxnNy2czA37nKf"
 }
