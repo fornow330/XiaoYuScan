@@ -1,6 +1,6 @@
 {
-  "versionCode": 71,
-  "versionName": "1.9.29",
-  "notes": "1. 列表日期分组去掉每份文档新建的 Calendar 与格式器，改用复用的一套\n2. 搜索命中的高亮片段按文档缓存，滑动时不再反复重算\n3. 列表内容没变化时不再整表重绘\n4. 删除页面改走 DocStore.removePage，带写锁、统一落盘\n5. 去掉和主题重复的根布局背景，消除多余的一层重绘\n6. 清理 23 个未使用资源；补 inputType、无障碍 performClick、小字号调到 11sp\n7. 无原图时隐藏「显示图片」按钮\n8. 新增日期分组边界用例（139 个全绿）",
-  "downloadUrl": "https://my.feishu.cn/file/KHBGbsgx2obuwVxnNy2czA37nKf"
+  "versionCode": 72,
+  "versionName": "1.9.30",
+  "notes": "1. 索引损坏时先从目录重建再落盘，坏索引留档，不再静默空库\n2. 索引写盘失败时不再记住指纹，避免后续 save 被永久跳过\n3. 清缓存后重建缩略图目录，写盘前补 mkdirs\n4. 列表缩略图绑定取消上一任务，快速滑动不再堆解码\n5. 微信版 PDF 导出失败不再把旧文件当成功；PDF 缺页改为整份报失败\n6. 拼接页的文件复制移出写锁；旋转大图 OOM 兜底\n7. 相机页退出后不再 openEditor；重复页替换回收位图；空白页弹框取消后解开 saving\n8. 签名图改白底并按笔迹裁边；列表预热加 60 秒节流\n9. OCR 取消时回收预处理位图；新增 4 个回归用例（143 全绿）"
+  "downloadUrl": "https://my.feishu.cn/file/V5TCbtcsjoWWmyxKKhZcNEp1npg"
 }
