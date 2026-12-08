@@ -1,10 +1,10 @@
 {
-  "versionCode": 95,
-  "versionName": "1.9.53",
-  "downloadUrl": "https://my.feishu.cn/file/VgbKb6dpyoYBHoxRVb1cyw9cnsh",
-  "notes": "1. 首页从相册选图后进「文字提取」，顶部原图一直不显示：相册给的是 content:// 地址，识别页却用 decodeFile 解码，直接拿到 null；改为走 openStream
-2. 相册选图期间 Activity 被旋转/回收，回调丢失后选完图什么都不发生；回调缺失时按首页唯一用途直接打开识别页
-3. 「按内容自动命名」同样不查重，两页材料标题一样时列表出现两份同名文档；统一走 DocStore.uniqueName
-4. 证件扫描拍第二张（反面）合成 A4 时忽略 replacePage 结果，写盘失败也直接跳文档页，用户以为正反两面都在、其实还是旧的一张；失败改为提示重试
+  "versionCode": 96,
+  "versionName": "1.9.54",
+  "downloadUrl": "https://my.feishu.cn/file/HasFbY8eootzWxx34QwcrWTGnzd",
+  "notes": "1. 批量合并生成的文档叫「合并文档 MM-dd HH:mm」，同一分钟合两次得到两份同名文档；建文档前统一查重
+2. 长图导出无论实际结果都提示「都已存进相册」，部分张数写失败时用户去相册会少一张；改为按真实成功数提示，并在弹窗里标明
+3. 删除页在主线程整份重写 index.json 再删页面文件，页多时点一下明显卡住；改为后台执行并校验返回值，失败提示这一页已不在
+4. 删除最后一页后弹「删除文档」时在主线程递归删整页目录；改为后台执行
 5. 179 个单测全绿，lint 0 Error
 "}
