@@ -1,10 +1,10 @@
 {
-  "versionCode": 94,
-  "versionName": "1.9.52",
-  "downloadUrl": "https://my.feishu.cn/file/EoHobirQMoNZEwxMlzzcYU2gn4e",
-  "notes": "1. 文档页改名不查重，和列表页行为不一致，改成同名后列表里两份分不清、导出文件名也撞；改名与拆分建新文档统一走 DocStore.uniqueName 自动加序号
-2. 从某页起拆分时新文档叫「X 拆分」，拆两次得到两份同名文档；现在拆分前也查重
-3. 文档页调换页序在主线程整份重写 index.json，页多的文档卡顿；改为后台执行并加「正在调整」防连点重复挪动
-4. 批注页翻页/退出时上一页还在解码，回来后会把旧页贴到新页或已销毁的 ImageView 上（图也不回收）；加解码代数校验，过期结果直接回收
-5. 新增重名去重用例，179 个单测全绿，lint 0 Error
+  "versionCode": 95,
+  "versionName": "1.9.53",
+  "downloadUrl": "https://my.feishu.cn/file/VgbKb6dpyoYBHoxRVb1cyw9cnsh",
+  "notes": "1. 首页从相册选图后进「文字提取」，顶部原图一直不显示：相册给的是 content:// 地址，识别页却用 decodeFile 解码，直接拿到 null；改为走 openStream
+2. 相册选图期间 Activity 被旋转/回收，回调丢失后选完图什么都不发生；回调缺失时按首页唯一用途直接打开识别页
+3. 「按内容自动命名」同样不查重，两页材料标题一样时列表出现两份同名文档；统一走 DocStore.uniqueName
+4. 证件扫描拍第二张（反面）合成 A4 时忽略 replacePage 结果，写盘失败也直接跳文档页，用户以为正反两面都在、其实还是旧的一张；失败改为提示重试
+5. 179 个单测全绿，lint 0 Error
 "}
