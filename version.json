@@ -1,5 +1,5 @@
 {
-  "versionCode": 102,
-  "versionName": "1.9.60",
-  "downloadUrl": "https://my.feishu.cn/file/Htasbdv5woetyuxVKlDcoGlCnhf",
-  "notes": "1. 【体验】图片压缩支持选档位：高清 / 标准 / 微信 / 最小四档（长边 2000 / 1600 / 1280 / 1080，质量 90 / 80 / 75 / 65），选过一次会记住，下次进来直接按上次档位出结果\n2. 【修复】相册选图（content://）读不到原文件大小，压缩前后对比只显示压缩后大小；改为查系统 OpenableColumns.SIZE，现在相册图也能给出「原 → 新」\n3. 【性能】解码上限跟着档位走：最小档只解 2160px 而不是固定 2400px 的大图，省内存、出图更快\n4. 183 个单测全绿，lint 0 Error\n"}
+  "versionCode": 103,
+  "versionName": "1.9.61",
+  "downloadUrl": "https://my.feishu.cn/file/ZiRtbQz8GoPAAHx0pZncZGXTn6e",
+  "notes": "1. 【修复】星标置顶 + 日期分组互相冲突：上周星标的文档排到最前，日期标题就出现「上周 → 今天 → 上周」来回跳、同一日期标题重复；改为先单列「★ 星标」段，其余按日期分组\n2. 【体验】「只看星标」时不再插星标段（全部都是星标），按日期分更方便\n3. 【体验】排序与筛选选择本机保存：退回首页再进列表不再重置成「按时间」，选过一次就一直生效\n4. 183 个单测全绿，lint 0 Error\n"}
