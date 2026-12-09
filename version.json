@@ -1,10 +1,5 @@
 {
-  "versionCode": 98,
-  "versionName": "1.9.56",
-  "downloadUrl": "https://my.feishu.cn/file/XsznbPDyToyDc8xUhHGczPQgnib",
-  "notes": "1. 工具箱「保存文件」以前把 xlsx/csv/docx 存进应用私有目录，还提示「已保存」，用户去文件管理器根本找不到；现在写入系统「下载/小羽扫描」，文件管理器、WPS 都能直接打开，并给出真实保存位置
-2. 该路径下空内容判断跑在后台线程，直接 toast 会抛「Can't toast on a thread that has not called Looper.prepare()」把协程打挂；判断挪回主线程
-3. MIME 以前只认图片，xlsx/docx/csv 全按 jpeg 存进媒体库，条目打不开；按扩展名补全文档类型
-4. 工具箱退出时没停处理协程，任务可能在页面销毁后把结果位图设回已回收的 ImageView 而崩溃；onDestroy 先取消
-5. 180 个单测全绿，lint 0 Error
-"}
+  "versionCode": 99,
+  "versionName": "1.9.57",
+  "downloadUrl": "https://my.feishu.cn/file/YaeJbW0j6oSDrvxs9RZcLA30npn",
+  "notes": "1. 表格识别出的手机号、订单号、工号（11 位以上纯数字）会被写成数值单元格，Excel / WPS 默认列宽显示成 1.38E+10，用户以为数据被吃掉了；改为按文本写，原文什么样打开就什么样\n2. 私密文档的正文可以「复制」进系统剪贴板，其它应用也能读到，界面上却没有任何提示；现在复制时明确提醒剪贴板风险\n3. 文字识别页导出 TXT / Word 后只有「分享」一条路（文件在应用私有目录），想留底没有出口；弹窗新增「存到下载」，写入系统「下载/小羽扫描」\n4. 识别页顶部「共 N 字」在编辑后不更新，删几行字数还是旧数字，像没保存；加文字监听实时刷新\n5. 181 个单测全绿，lint 0 Error\n"}
