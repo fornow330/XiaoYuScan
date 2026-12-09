@@ -1,9 +1,10 @@
 {
-  "versionCode": 97,
-  "versionName": "1.9.55",
-  "downloadUrl": "https://my.feishu.cn/file/SEcCbUx9SolbvgxB6RxcLeqTn7f",
-  "notes": "1. 私密文档的内容会进搜索索引，列表搜索命中时直接把正文片段显示在卡片上，未解锁就能看到内容；现在私密文档只显示页数和「🔒 私密，解锁后查看」
-2. 单份文档删除失败（文件被占用/存储不可用）时列表静默刷新，文档还在，用户以为没删掉；改为明确提示失败
-3. 首页每次重建「最近文档」只摘掉旧视图，后台仍为已不在屏幕上的格子解码缩略图；重建前先取消这些任务
-4. 179 个单测全绿，lint 0 Error
+  "versionCode": 98,
+  "versionName": "1.9.56",
+  "downloadUrl": "https://my.feishu.cn/file/XsznbPDyToyDc8xUhHGczPQgnib",
+  "notes": "1. 工具箱「保存文件」以前把 xlsx/csv/docx 存进应用私有目录，还提示「已保存」，用户去文件管理器根本找不到；现在写入系统「下载/小羽扫描」，文件管理器、WPS 都能直接打开，并给出真实保存位置
+2. 该路径下空内容判断跑在后台线程，直接 toast 会抛「Can't toast on a thread that has not called Looper.prepare()」把协程打挂；判断挪回主线程
+3. MIME 以前只认图片，xlsx/docx/csv 全按 jpeg 存进媒体库，条目打不开；按扩展名补全文档类型
+4. 工具箱退出时没停处理协程，任务可能在页面销毁后把结果位图设回已回收的 ImageView 而崩溃；onDestroy 先取消
+5. 180 个单测全绿，lint 0 Error
 "}
