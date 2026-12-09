@@ -1,5 +1,5 @@
 {
-  "versionCode": 101,
-  "versionName": "1.9.59",
-  "downloadUrl": "https://my.feishu.cn/file/FQsJbv0Nvo8ldaxAwxBccmitnCf",
-  "notes": "1. 【新功能】工具箱新增「图片压缩」：长边压到 1600 像素、按 80 质量重编码，完成时直接给出「原大小 → 压缩后」对比，可按真实字节存进相册或分享；原图不动，另存一份（对齐白描 / 扫描全能王同类能力）\n2. 压缩结果不再二次编码：直接写压缩后的字节，避免界面显示 0.18MB、实际存进相册却是 0.6MB 的落差\n3. 缩放几何统一抽成 scaledSize：长边等比、绝不放大（小图压完不会反而变大）、极细长图不会缩成 0 像素\n4. 183 个单测全绿（新增缩放几何用例），lint 0 Error\n"}
+  "versionCode": 102,
+  "versionName": "1.9.60",
+  "downloadUrl": "https://my.feishu.cn/file/Htasbdv5woetyuxVKlDcoGlCnhf",
+  "notes": "1. 【体验】图片压缩支持选档位：高清 / 标准 / 微信 / 最小四档（长边 2000 / 1600 / 1280 / 1080，质量 90 / 80 / 75 / 65），选过一次会记住，下次进来直接按上次档位出结果\n2. 【修复】相册选图（content://）读不到原文件大小，压缩前后对比只显示压缩后大小；改为查系统 OpenableColumns.SIZE，现在相册图也能给出「原 → 新」\n3. 【性能】解码上限跟着档位走：最小档只解 2160px 而不是固定 2400px 的大图，省内存、出图更快\n4. 183 个单测全绿，lint 0 Error\n"}
