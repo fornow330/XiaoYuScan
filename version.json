@@ -1,5 +1,5 @@
 {
-  "versionCode": 110,
-  "versionName": "1.9.68",
-  "downloadUrl": "https://my.feishu.cn/file/EZDjb4AN5oWehJxxBHQcJjNOnqe",
-  "notes": "1. 【修复内存】批注页保存时写盘抛异常，整屏大小的合成图以前没人回收（一页三十来兆），现在 finally 里一定回收\n2. 【修复误框】相机画面明显变化（换页、手机移动）后不再复用上一帧的 HED 概率图，避免框粘在旧位置\n3. 【性能】HED 推理频率自适应：框稳（连续命中 3 帧以上）时降到每 5 帧一次，刚进画面或框丢了才加密到每 2 帧一次，静止对着同一页时 CPU 明显下降\n4. 【性能】取景帧灰度降采样循环里把 buf.limit() 提到循环外，每帧省近 10 万次虚调用\n5. 191 个单测全绿，lint 0 Error\n"}
+  "versionCode": 111,
+  "versionName": "1.9.69",
+  "downloadUrl": "https://my.feishu.cn/file/GnuCbGZgOopXBQxAKFccr4c4nIc",
+  "notes": "1. 【修复闪退】长图拼接遇到 OOM 以前直接把协程打挂、转圈框留在屏幕上，现在给出「长图生成失败」并撤掉转圈\n2. 【修复内存】单页导出、单页分享都补上 finally 回收整页图：以前解码失败或相册写入失败时那张十几兆的图没人回收\n3. 【性能】相机静止（连续 6 帧画面几乎不变）时隔一帧才算一次检测，框继续显示上一帧的结果——对着同一页不动时 CPU 与耗电明显下降\n4. 191 个单测全绿，lint 0 Error\n"}
