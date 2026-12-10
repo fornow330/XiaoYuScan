@@ -1,5 +1,5 @@
 {
-  "versionCode": 113,
-  "versionName": "1.9.71",
-  "downloadUrl": "https://my.feishu.cn/file/HyeUblwjdotTaHx1fXdc5Ed1nie",
-  "notes": "1. 【修复】旋转时带上手调框，但顺序没重排：warp 把第一个角当左上角，转完第一个角已经跑到右上，透视矫正会把整页转歪。现在转完重新把最左上的角转回第一位（补了 3 条单测）\n2. 【修复】裁剪页 quad 字段和画面上的框可能对不上：setQuad 会拒绝自交/非凸四边形，以前字段还留着候选值，保存时用的是过期的框。现在一律以视图里真实生效的框为准（旋转、重新识别两处）\n3. 194 个单测全绿（新增 1 条 warp 角序用例），lint 0 Error\n"}
+  "versionCode": 114,
+  "versionName": "1.9.72",
+  "downloadUrl": "https://my.feishu.cn/file/XXiTbnJaToZEmmxzck1cU54knoe",
+  "notes": "【注意】本版换成正式签名，旧版是 debug 签名，先卸载旧的 v1.9.71 再安装本版，直接覆盖会装不上\n1. 【合规】去掉对第三方产品名称的引用：README 重写为中性功能说明，工程名、主题名、相册目录不再使用 Pudding 命名（新图存 Pictures/XiaoYuScan）\n2. 【合规】「关于」页增加「开源许可」入口，列出 AndroidX/CameraX/TensorFlow Lite/ML Kit/HED 模型及其许可原文\n3. 【安全】release 改用自有 keystore 签名（CN=XiaoYu Scan），不再用公开的 debug key，别人无法伪造同签名包冒充\n4. 194 个单测全绿，lint 0 Error\n"}
