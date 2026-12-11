@@ -1,6 +1,6 @@
 {
-  "versionCode": 124,
-  "versionName": "1.9.82",
-  "downloadUrl": "https://my.feishu.cn/file/FWp6bPVXnoV08uxdCbNchGAWnOb",
-  "notes": "本版只做内存与稳定性：连续处理多页时不再叠加整页位图，低端机不易 OOM\n1. 【优化】滤镜改为可以原地写回：裁切页里 warp 出来的 2400px 中间图，以前要先解码一张、再新建一张、再把旧的回收，峰值同时存在两张（约 34MB）；现在直接把结果写回同一张，峰值只剩一张。连续编辑 3 页以上时这个差别很明显\n2. 【修正】旋转 90° 后重新挑左上角，以前用 x+y 直接比，横版图 x 的量纲是竖版的好几倍，会系统性偏左，宽高悬殊时把左下角当左上角，整页被转歪。改为用「新图宽高」归一化后再比\n3. 【清理】去掉一个没人用的参数与一处重复判断，让编译不再报未使用变量\n4. 新增 2 条断言锁定原地写回的契约（inPlace 复用同一实例且像素已变；默认必须返回新实例、原图一像素不动），214 个单测全绿，lint 0 Error\n"
+  "versionCode": 125,
+  "versionName": "1.9.83",
+  "downloadUrl": "https://my.feishu.cn/file/F2UdbITRaou0EyxoT36cgkvbnP7",
+  "notes": "本版修相机页两处看得见的问题，并把实时绘制的每帧分配清掉\n1. 【修复】挡手检测用错了坐标系：原来拿上一帧平滑后的归一化框再乘本帧宽高，手机横过来那一帧宽高互换，四角会横向错位，正常边被判成手指，冒出「手指挡住了」的假提示。改为直接用本帧检测出的像素框，顺带少一次 FloatArray 分配\n2. 【优化】实时框的平滑改成自适应：连续命中 5 帧以上时给旧框 0.68 权重，画面不动框就纹丝不动；刚进画面或框刚找回时用 0.45，跟手不慢半拍。位置突变（任一角位移超 0.14）仍然立刻重置，不拖尾\n3. 【优化】取景网格的 onDraw 以前每帧 new 一个 RectF，现在复用两个成员，Android Studio 的 DrawAllocation 警告清零\n4. 【清理】预览触摸监听重构成匿名 OnTouchListener，点击回调仍由 handleTapFocus 单点负责，消掉 ClickableViewAccessibility 警告；App.store 的 StaticFieldLeak 属于误报（持有的是 applicationContext），已显式抑制并写明原因\n5. 214 个单测全绿，lint 0 Error（HardcodedText 等文案类提示不计）"
 }
