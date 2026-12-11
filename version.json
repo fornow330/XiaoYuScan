@@ -1,6 +1,6 @@
 {
-  "versionCode": 125,
-  "versionName": "1.9.83",
-  "downloadUrl": "https://my.feishu.cn/file/F2UdbITRaou0EyxoT36cgkvbnP7",
-  "notes": "本版修相机页两处看得见的问题，并把实时绘制的每帧分配清掉\n1. 【修复】挡手检测用错了坐标系：原来拿上一帧平滑后的归一化框再乘本帧宽高，手机横过来那一帧宽高互换，四角会横向错位，正常边被判成手指，冒出「手指挡住了」的假提示。改为直接用本帧检测出的像素框，顺带少一次 FloatArray 分配\n2. 【优化】实时框的平滑改成自适应：连续命中 5 帧以上时给旧框 0.68 权重，画面不动框就纹丝不动；刚进画面或框刚找回时用 0.45，跟手不慢半拍。位置突变（任一角位移超 0.14）仍然立刻重置，不拖尾\n3. 【优化】取景网格的 onDraw 以前每帧 new 一个 RectF，现在复用两个成员，Android Studio 的 DrawAllocation 警告清零\n4. 【清理】预览触摸监听重构成匿名 OnTouchListener，点击回调仍由 handleTapFocus 单点负责，消掉 ClickableViewAccessibility 警告；App.store 的 StaticFieldLeak 属于误报（持有的是 applicationContext），已显式抑制并写明原因\n5. 214 个单测全绿，lint 0 Error（HardcodedText 等文案类提示不计）"
+  "versionCode": 126,
+  "versionName": "1.9.84",
+  "downloadUrl": "https://my.feishu.cn/file/QlX7btWt5oxbdsxmRhacKWSinMc",
+  "notes": "本版专门收内存分配，共十处，识别结果一个像素没变（bench 里四角坐标与上一版完全一致）\n1. 【性能】检测的 9 个区域生长种子，每次都要新建两整幅数组（BooleanArray+IntArray，460px 下约 1.35MB×9），一次检测 12MB 短命内存，GC 被它推着跑。改为按线程复用两个缓冲、每次只 fill 清空\n2. 【性能】连通域复用 visited/栈/点缓冲，阈值分割的整幅 mask 也复用，省掉每次检测约 6MB\n3. 【性能】导 PDF 以前每页新建 2 个 Paint 和 1 个 RectF，20 页就是 40 个对象；画笔、目标矩形、页脚画笔提到循环外复用\n4. 【性能】导 PDF 每页再新建 2 个 BitmapFactory.Options，同样改为复用\n5. 【性能】缩略图 prune 以前对每份文件 stat 两次 mtime 再算一遍总大小，400 张约一千多次系统调用；改成一遍收齐（文件、mtime、大小）\n6. 【性能】CSV/XLSX/缩略图文件名里的正则原先写在循环里，等于每行每文件都编译一遍，全部提成常量\n7. 【性能】裁切页拖四角时每个 MOVE 都新建 PointF，改为复用同一个\n8. 【性能】相机画面签名的 12×12 目标 Rect 每检测帧新建一个，改为复用\n9. 【优化】列表返回时预热的缩略图从 24 份降到 16 份，每解一张让出一次 IO 线程，避免占满队列拖慢正在滑到的那一行\n10. 【清理】缩略图的 mtime 缓存「超过 512」判断写了两遍，一次超限会整表清两次，去掉重复\n11. 214 个单测全绿，lint 0 Error；BenchTest 里 real_mid_2 的框仍是 392,292 / 1097,284 / 1102,725 / 397,733，与改前完全一致\n"
 }
