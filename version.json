@@ -1,6 +1,6 @@
 {
-  "versionCode": 133,
-  "versionName": "1.9.91",
-  "downloadUrl": "https://my.feishu.cn/file/HCUobGejTo3WR6x6vdFcfgken5d",
-  "notes": "第四轮逐文件通读（本轮把裁剪页 CropActivity 全 623 行、相机页 CameraActivity 全 962 行、工具页 ToolActivity 后半段逐行读完），修掉 5 处缺陷：2 类会闪退、2 处弹框可能崩、1 处主线程卡顿\n1. 【闪退】裁剪页在图片还没解码完的时候点「增强/裁边」「旋转」「完成」「添加一页」：src 还是未初始化的 lateinit，warp/取宽高直接抛 UninitializedPropertyAccessException 打挂界面（解码 2600px 要半秒到一秒，这个窗口很容易点到）。四处统一加「图片还在载入，稍等一下」前置判断\n2. 【闪退】裁剪页「这页几乎是空白」弹框：空白判定与弹框都在文件/像素处理之后，期间退出页面会 BadTokenException；改 showIfAlive，并在弹不出来时回收位图、复位 saving，避免「完成」永久卡死\n3. 【闪退】裁剪页「这页和上一页几乎一样」弹框：要在后台解上一页缩略图算 dHash 再弹，同一个窗口问题；同样改 showIfAlive 并在页面已关时放弃这张\n4. 【性能】裁剪页空白判定 inkRatio 要扫一整张 2400px 像素（几十毫秒），原本跑在主线程，点「完成」会有明显停顿；移到 Default 线程\n5. 【核对无问题】相机页 analyzeFrame 每帧的 proxy.close 都在 finally、HED 概率图复用与画面变化清空、多帧平滑、快门连拍择优、缩略图快照的 frameLock 同步；工具页 processSeq 代数校验与源图回收判定也确认正确\n6. 221 个单测全绿，lint 0 Error，正式签名打包 18.2MB\n"
+  "versionCode": 134,
+  "versionName": "1.9.92",
+  "downloadUrl": "https://my.feishu.cn/file/OA1obxmGIoitoTxzu6nc6t8tn9f",
+  "notes": "第五轮逐文件通读（DocActivity 470–846、DocsActivity 356–600、Gallery/DocStore 存盘与写相册全链复核），修掉 2 处图片内存泄漏\n1. 【内存泄漏】文档页长按页预览：弹框起不来（页面已关）时预览位图既不显示也不回收，每点一次漏一张 1600px（约 10MB）；改为弹不出来就置空回收\n2. 【内存泄漏】带水印导出 PDF：Watermark.apply 内存不足时会退回原图（wm === bmp），旧逻辑只回收「不等于原图」的那张，退回路径每页漏一张 2400px（十几兆），几十页的文档导一次能把堆打满。改为写完盘后无条件回收结果图，再按是否新图回收原图\n3. 【复核无问题】DocStore.save 指纹短路与 tmp→rename 落盘、列表缓存不升级写锁、DocsActivity 搜索片段缓存与选中态重绘、批量合并跳过私密文档、Gallery 三条相道路径的 IS_PENDING 清理与 0 字节校验、长图导出分段与相册保存计数\n4. 221 个单测全绿，lint 0 Error，正式签名打包 18.2MB\n"
 }
