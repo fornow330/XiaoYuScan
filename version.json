@@ -1,6 +1,6 @@
 {
-  "versionCode": 132,
-  "versionName": "1.9.90",
-  "downloadUrl": "https://my.feishu.cn/file/BouLb4eSEoCFssxr9sUcZQEsnZg",
-  "notes": "第三轮逐文件通读（本轮覆盖 4 个此前未读的整文件：OCR 引擎、缩略图缓存、回收站、首页，以及文档列表前半段），修掉 7 处缺陷：4 处可能闪退、2 处会留下脏数据、1 处缩略图任务泄漏\n1. 【闪退】OCR 拉丁模型：进程异常时不触发任何回调，整页增强位图永久漏掉；补 try/catch 兜底回收。同时去掉取消时回收——ML Kit 原生任务还在读这张图，提前 recycle 属 use-after-free，可能花屏或崩 native\n2. 【闪退】文档页删完最后一页：「这本文档已经空了」弹框在文件 IO 之后才 show，期间退出页面会 BadTokenException；改 showIfAlive\n3. 【闪退】我的页导出诊断包：打包要几百毫秒，回来后弹框同样会闪退；改 showIfAlive\n4. 【闪退】回收站「清空」：先数回收站（几十次 stat）再弹框，期间退出会闪退；改 showIfAlive\n5. 【闪退】回收站恢复：判「原 id 是否被新文档占用」时裸遍历共享文档列表，与其它线程的 list/create 并发可能 ConcurrentModificationException；改在读锁内判断\n6. 【脏数据】拆分文档失败回滚：半成品新文档只 delete（挪进回收站），回收站里留下 0 页/半页的「X 拆分」；改为 delete 后彻底删除。合并文档 0 页时同理\n7. 【性能】缩略图任务表：先挂完成回调再登记，解码极快时回调先执行删记录、随后又把已完成的 Job 塞回弱表，旧条目再没人清；改成先登记后挂回调\n8. 221 个单测全绿，lint 0 Error，正式签名打包 18.2MB\n"
+  "versionCode": 133,
+  "versionName": "1.9.91",
+  "downloadUrl": "https://my.feishu.cn/file/HCUobGejTo3WR6x6vdFcfgken5d",
+  "notes": "第四轮逐文件通读（本轮把裁剪页 CropActivity 全 623 行、相机页 CameraActivity 全 962 行、工具页 ToolActivity 后半段逐行读完），修掉 5 处缺陷：2 类会闪退、2 处弹框可能崩、1 处主线程卡顿\n1. 【闪退】裁剪页在图片还没解码完的时候点「增强/裁边」「旋转」「完成」「添加一页」：src 还是未初始化的 lateinit，warp/取宽高直接抛 UninitializedPropertyAccessException 打挂界面（解码 2600px 要半秒到一秒，这个窗口很容易点到）。四处统一加「图片还在载入，稍等一下」前置判断\n2. 【闪退】裁剪页「这页几乎是空白」弹框：空白判定与弹框都在文件/像素处理之后，期间退出页面会 BadTokenException；改 showIfAlive，并在弹不出来时回收位图、复位 saving，避免「完成」永久卡死\n3. 【闪退】裁剪页「这页和上一页几乎一样」弹框：要在后台解上一页缩略图算 dHash 再弹，同一个窗口问题；同样改 showIfAlive 并在页面已关时放弃这张\n4. 【性能】裁剪页空白判定 inkRatio 要扫一整张 2400px 像素（几十毫秒），原本跑在主线程，点「完成」会有明显停顿；移到 Default 线程\n5. 【核对无问题】相机页 analyzeFrame 每帧的 proxy.close 都在 finally、HED 概率图复用与画面变化清空、多帧平滑、快门连拍择优、缩略图快照的 frameLock 同步；工具页 processSeq 代数校验与源图回收判定也确认正确\n6. 221 个单测全绿，lint 0 Error，正式签名打包 18.2MB\n"
 }
