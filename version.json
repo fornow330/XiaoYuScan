@@ -1,6 +1,6 @@
 {
-  "versionCode": 134,
-  "versionName": "1.9.92",
-  "downloadUrl": "https://my.feishu.cn/file/OA1obxmGIoitoTxzu6nc6t8tn9f",
-  "notes": "第五轮逐文件通读（DocActivity 470–846、DocsActivity 356–600、Gallery/DocStore 存盘与写相册全链复核），修掉 2 处图片内存泄漏\n1. 【内存泄漏】文档页长按页预览：弹框起不来（页面已关）时预览位图既不显示也不回收，每点一次漏一张 1600px（约 10MB）；改为弹不出来就置空回收\n2. 【内存泄漏】带水印导出 PDF：Watermark.apply 内存不足时会退回原图（wm === bmp），旧逻辑只回收「不等于原图」的那张，退回路径每页漏一张 2400px（十几兆），几十页的文档导一次能把堆打满。改为写完盘后无条件回收结果图，再按是否新图回收原图\n3. 【复核无问题】DocStore.save 指纹短路与 tmp→rename 落盘、列表缓存不升级写锁、DocsActivity 搜索片段缓存与选中态重绘、批量合并跳过私密文档、Gallery 三条相道路径的 IS_PENDING 清理与 0 字节校验、长图导出分段与相册保存计数\n4. 221 个单测全绿，lint 0 Error，正式签名打包 18.2MB\n"
+  "versionCode": 135,
+  "versionName": "1.9.93",
+  "downloadUrl": "https://my.feishu.cn/file/Fag4bBFwUoU40HxBpG5cJfw1nUg",
+  "notes": "第六轮逐文件通读（DocActivity 846–1230 图片导出/打印/保密/重命名全段、DocsActivity 486–600 搜索片段与多选、ToolActivity 全 481 行、PdfPrint/Docx/Xlsx/LineQuads/FileRotation 复核），修掉 4 处缺陷\n1. 【交互】「图片压缩」档位弹框点空白处关掉后，页面只剩一片空白：以前只有「取消」按钮会退出，点外部关掉既不退出也没有重新选图的入口。补 setOnCancelListener 退出\n2. 【闪退】工具页「分享图片」在 IO 线程编码时，若用户同时点「相册」换图，主线程已把 resultBitmap 回收，compress 抛 IllegalStateException 直接把协程打挂（表现为分享时闪退）。给编码加 runCatching\n3. 【逻辑】文档页「删除文档」与「删掉空文档」都不看 delete() 结果就 finish()：目录搬不进回收站时用户以为删掉了，回列表文档还在。改为失败留在本页并提示原因\n4. 【性能】边线拟合 LineQuads 每帧重建 17 项角度表（buildList + map + Double→Float）：角度只跟两个常量有关，提成静态 FloatArray 复用\n5. 【复核无问题】Docx/Xlsx 的 tmp→rename 与 XML 控制字符清洗、PdfPrint 的按范围重排与临时 PDF 清理、FileRotation 只留最新 N 份、exportPdf/exportPdfA4 的整份失败语义与画笔复用\n6. 221 个单测全绿，lint 0 Error，正式签名打包 18.2MB\n"
 }
