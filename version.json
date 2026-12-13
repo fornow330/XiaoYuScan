@@ -1,6 +1,6 @@
 {
-  "versionCode": 131,
-  "versionName": "1.9.89",
-  "downloadUrl": "https://my.feishu.cn/file/RcNbbN0EcoJqmOxbUMNcg4qqnff",
-  "notes": "继续逐个文件通读全库（本轮读完批注页、签名页、水印、表格、CSV、OCR 页、相机叠加层等），修掉 6 处缺陷：3 处可能闪退、2 处会静默丢失用户输入、1 处内存耗尽时间接打挂整条导出链\n1. 【闪退】文档页预览：解码要几百毫秒，期间退出页面再 .show() 会 BadTokenException；改 showIfAlive\n2. 【数据】批注页缺返回键确认：系统返回键原本直接 finish，画了一半的批注无提示全丢；新增返回键回调，与「取消」按钮一致弹确认\n3. 【闪退】批注/签名导出整屏位图 createBitmap 失败时（OutOfMemoryError 是抛出而非返回 null）签名页直接崩；加 runCatching，失败退 1×1 占位图，批注照样能保存\n4. 【体验】签名页保存：export 抛异常时按钮永久卡在「保存中」、页面也不关；改为 catch 后提示「签名导出失败，内存不足，请重试」并复位状态\n5. 【数据】签名页缺返回键确认：画好未保存就按返回键，签名直接丢；新增确认弹框\n6. 【内存】加水印导出：bmp.copy(ARGB_8888) 抛 OOM 会打断导出 PDF 整条链（该链无外层 catch）；失败退化为原图继续导出\n7. 221 个单测全绿（含真实照片、合成封面、性能基准），lint 0 Error，正式签名打包 18.2MB\n"
+  "versionCode": 132,
+  "versionName": "1.9.90",
+  "downloadUrl": "https://my.feishu.cn/file/BouLb4eSEoCFssxr9sUcZQEsnZg",
+  "notes": "第三轮逐文件通读（本轮覆盖 4 个此前未读的整文件：OCR 引擎、缩略图缓存、回收站、首页，以及文档列表前半段），修掉 7 处缺陷：4 处可能闪退、2 处会留下脏数据、1 处缩略图任务泄漏\n1. 【闪退】OCR 拉丁模型：进程异常时不触发任何回调，整页增强位图永久漏掉；补 try/catch 兜底回收。同时去掉取消时回收——ML Kit 原生任务还在读这张图，提前 recycle 属 use-after-free，可能花屏或崩 native\n2. 【闪退】文档页删完最后一页：「这本文档已经空了」弹框在文件 IO 之后才 show，期间退出页面会 BadTokenException；改 showIfAlive\n3. 【闪退】我的页导出诊断包：打包要几百毫秒，回来后弹框同样会闪退；改 showIfAlive\n4. 【闪退】回收站「清空」：先数回收站（几十次 stat）再弹框，期间退出会闪退；改 showIfAlive\n5. 【闪退】回收站恢复：判「原 id 是否被新文档占用」时裸遍历共享文档列表，与其它线程的 list/create 并发可能 ConcurrentModificationException；改在读锁内判断\n6. 【脏数据】拆分文档失败回滚：半成品新文档只 delete（挪进回收站），回收站里留下 0 页/半页的「X 拆分」；改为 delete 后彻底删除。合并文档 0 页时同理\n7. 【性能】缩略图任务表：先挂完成回调再登记，解码极快时回调先执行删记录、随后又把已完成的 Job 塞回弱表，旧条目再没人清；改成先登记后挂回调\n8. 221 个单测全绿，lint 0 Error，正式签名打包 18.2MB\n"
 }
