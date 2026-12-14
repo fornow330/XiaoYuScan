@@ -1,6 +1,6 @@
 {
-  "versionCode": 135,
-  "versionName": "1.9.93",
-  "downloadUrl": "https://my.feishu.cn/file/Fag4bBFwUoU40HxBpG5cJfw1nUg",
-  "notes": "第六轮逐文件通读（DocActivity 846–1230 图片导出/打印/保密/重命名全段、DocsActivity 486–600 搜索片段与多选、ToolActivity 全 481 行、PdfPrint/Docx/Xlsx/LineQuads/FileRotation 复核），修掉 4 处缺陷\n1. 【交互】「图片压缩」档位弹框点空白处关掉后，页面只剩一片空白：以前只有「取消」按钮会退出，点外部关掉既不退出也没有重新选图的入口。补 setOnCancelListener 退出\n2. 【闪退】工具页「分享图片」在 IO 线程编码时，若用户同时点「相册」换图，主线程已把 resultBitmap 回收，compress 抛 IllegalStateException 直接把协程打挂（表现为分享时闪退）。给编码加 runCatching\n3. 【逻辑】文档页「删除文档」与「删掉空文档」都不看 delete() 结果就 finish()：目录搬不进回收站时用户以为删掉了，回列表文档还在。改为失败留在本页并提示原因\n4. 【性能】边线拟合 LineQuads 每帧重建 17 项角度表（buildList + map + Double→Float）：角度只跟两个常量有关，提成静态 FloatArray 复用\n5. 【复核无问题】Docx/Xlsx 的 tmp→rename 与 XML 控制字符清洗、PdfPrint 的按范围重排与临时 PDF 清理、FileRotation 只留最新 N 份、exportPdf/exportPdfA4 的整份失败语义与画笔复用\n6. 221 个单测全绿，lint 0 Error，正式签名打包 18.2MB\n"
+  "versionCode": 136,
+  "versionName": "1.9.94",
+  "downloadUrl": "https://my.feishu.cn/file/GEK7bLmubo4FNNxLgnPcqDXDn1f",
+  "notes": "第七轮逐文件通读（AnnotateActivity、OcrActivity 402 行、MineActivity、MainActivity、SignatureActivity、SignatureView、App、DocStore 中后段全段），修掉 4 处缺陷与 1 处行为不一致\n1. 【行为不一致】DocStore.delete 搬不进回收站时会直接删文件，但返回值仍是 false：调用方提示「删除失败」，可列表里这份文档其实已经消失，用户只会更困惑。改成按「文件是否真的没了」返回\n2. 【交互】「我的」页清空崩溃记录不看结果就提示「已清空」：文件被占用删不掉时下次点进来还能看到。改为失败如实提示\n3. 【稳定性】检查更新只包了 finally 没有兜异常：fetchLatest 逐线路已有兜底，但 OOM 之类的意外仍会把整个协程带走（表现为闪退）。加 runCatching\n4. 【复核无问题】批注页 drawingPage 与页面图回收的竞态、保存失败复位 saving、OcrActivity 私密正文不进 Bundle + 旋转恢复选区、识别页预览图回收、MainActivity 最近文档签名与缩略图任务取消、SignatureView 笔画恢复与透明裁剪、DocStore 页文件 tmp→rename、回收站索引与 40 份上限、恢复时页序与空文档清理\n5. 221 个单测全绿，lint 0 Error，正式签名打包 18.2MB\n"
 }
