@@ -1,6 +1,6 @@
 {
-  "versionCode": 136,
-  "versionName": "1.9.94",
-  "downloadUrl": "https://my.feishu.cn/file/GEK7bLmubo4FNNxLgnPcqDXDn1f",
-  "notes": "第七轮逐文件通读（AnnotateActivity、OcrActivity 402 行、MineActivity、MainActivity、SignatureActivity、SignatureView、App、DocStore 中后段全段），修掉 4 处缺陷与 1 处行为不一致\n1. 【行为不一致】DocStore.delete 搬不进回收站时会直接删文件，但返回值仍是 false：调用方提示「删除失败」，可列表里这份文档其实已经消失，用户只会更困惑。改成按「文件是否真的没了」返回\n2. 【交互】「我的」页清空崩溃记录不看结果就提示「已清空」：文件被占用删不掉时下次点进来还能看到。改为失败如实提示\n3. 【稳定性】检查更新只包了 finally 没有兜异常：fetchLatest 逐线路已有兜底，但 OOM 之类的意外仍会把整个协程带走（表现为闪退）。加 runCatching\n4. 【复核无问题】批注页 drawingPage 与页面图回收的竞态、保存失败复位 saving、OcrActivity 私密正文不进 Bundle + 旋转恢复选区、识别页预览图回收、MainActivity 最近文档签名与缩略图任务取消、SignatureView 笔画恢复与透明裁剪、DocStore 页文件 tmp→rename、回收站索引与 40 份上限、恢复时页序与空文档清理\n5. 221 个单测全绿，lint 0 Error，正式签名打包 18.2MB\n"
+  "versionCode": 137,
+  "versionName": "1.9.95",
+  "downloadUrl": "https://my.feishu.cn/file/MztRb17FPoHDzbxmrCzcuq7dn9d",
+  "notes": "第八轮逐文件通读（Ui、Thumbs、Ocr、Watermark 等），本轮专查「文案与实际行为是否一致」，修掉 3 处会误导用户的信息错误与 1 处计数错误\n1. 【文案错误】首页提示写「屏幕截图建议用『去摩尔纹』」，编辑页滤镜真名是「去屏纹」，用户照提示找不到该档位。已按真实滤镜名改写\n2. 【文案错误】「我的」页提示让用户「拍多页先点『新建文档』」——全 App 没有这个按钮（实际流程是首页「拍文档」扫第一页、文档页再「添加一页」续拍）；同处还写「导出长图或微信版前会先自动裁掉白边」，但导出长图/微信版并没有裁边逻辑。两句都改成与实际一致\n3. 【计数错误】文档页多选「导出图片」：整批都是私密文档时仍会提示「已导出 0 份长图到相册」，用户以为失败但不知道原因。现在先筛出可导出的，全是私密就直接提示不能导出；结尾按真实成功数报「已导出 N/M 份，其余存相册失败」\n4. 【复核无问题】10 个滤镜名与 applyFilter 实现档位一一对应、无漏档；Ui 的主线程/已销毁页兜底；Thumbs 的在途门闩、磁盘缩略图 tmp→rename、两轮淘汰与精确清理；Ocr 取消时不回收位图、分块续行与英文空格拼接；Watermark 的 OOM 退回原图与斜纹覆盖范围\n5. 221 个单测全绿，lint 0 Error，正式签名打包 18.2MB（versionCode 137 / 1.9.95）\n"
 }
