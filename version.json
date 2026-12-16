@@ -1,6 +1,6 @@
 {
-  "versionCode": 140,
-  "versionName": "1.9.98",
-  "downloadUrl": "https://my.feishu.cn/file/ExOubFwmiopXf7xoNM9cHrlCnQc",
-  "notes": "第十二轮逐个通读全部代码，修 6 处 bug 与 3 处信息/文案错误\n1. 【删页后页数不更新】DocActivity 单页删除成功后只 notifyDataSetChanged，顶部还写着原来的「N 页 · 时间」，用户以为没删掉 → 改走 refresh()（内容签名含页名与 mtime，会一并刷新标题）\n2. 【微信版失败原因说错】exportWeChat 只要返回 false 就说「压缩后仍超 2MB」：磁盘满/某页解码失败时 PDF 根本没生成，用户会白拆文档 → 先看文件是否真存在，不存在报「PDF 生成失败」，存在才报真实体积\n3. 【换图后分享到旧内容】ToolActivity 换图重做时只清了位图/字节/压缩信息，没有清 resultText/resultGrid 与结果文本视图：识别失败后点「分享」发出去的是上一张图的内容，屏幕上却什么都没有 → 一并清空\n4. 【首页硬转崩溃】首页最近扫描重建前取消旧缩略图任务用 `as ImageView` 强转，子视图顺序一变就 ClassCastException 打崩首页 → 改 as? 安全转型\n5. 【批量导出文案说一张】「每份各导出一张长图」实际长文档会被拆成多张（超单张高度上限）→ 文案改为「每份各导出长图（超长自动分段）」\n6. 【关于页滤镜种类少报】关于页只列了 5 种滤镜，实际有 9 种（去底色/展平/去白边/去屏纹都没写），用户找不到这些功能 → 补齐 9 种\n7. 【长图分段后文件名重复被覆盖（上轮遗留）】exportLongImageParts 分段分支先加「_第N张」再被 safeName 按字节截断，长文档名会把「第N张」截掉，多段同名互相覆盖 → 先截文档名到 60 字节再加序号；单段分支显式传 safeName(name) + \"_long\"，避免出现「文档_long_第2张_long.jpg」这种重复后缀\n8. 221 个单测全绿，lint 0 Error，正式签名打包 18.2MB（versionCode 140 / 1.9.98）\n"
+  "versionCode": 141,
+  "versionName": "1.9.99",
+  "downloadUrl": "https://my.feishu.cn/file/AUKObOLTWouRZcxzbELcZhjrnjf",
+  "notes": "第十三轮逐个通读全部代码（含 ImageOps 全量、CropActivity 全量、Ui/HedEdge/GridOverlay 等），修 4 处 bug、1 处玩法异常\n1. 【相册图片方向躺倒】loadBitmap 对 content:// 图片直接把 EXIF 方向当成 0，而 BitmapFactory 解码流不会应用 EXIF 方向，传感器横放拍的照片从相册导进来是歪的 → 改用 ExifInterface(InputStream) 读取流的方向，按 90/180/270 旋转\n2. 【证件照被「增强」洗灰】裁剪页「增强」按钮无条件套「去阴影」，证件模式下会把身份证浅底和国徽洗成灰白 → 证件模式改用轻度「增强」滤镜，保留原色\n3. 顺带核对：导出长图/PDF 的临时文件改名、PdfDocument 异常路径 close、boxMean 分带滑窗、blew/dewarp/autoDeskew 的 OOM 兜底、HedEdge 同步块与复用缓冲、keepExports 额度算法、classify 证件比例带、trimWhite 探针尺寸重算均无问题\n4. 221 个单测全绿，lint 0 Error，正式签名打包 18.2MB（versionCode 141 / 1.9.99）\n"
 }
