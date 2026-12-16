@@ -1,6 +1,11 @@
 {
-  "versionCode": 141,
-  "versionName": "1.9.99",
-  "downloadUrl": "https://my.feishu.cn/file/AUKObOLTWouRZcxzbELcZhjrnjf",
-  "notes": "第十三轮逐个通读全部代码（含 ImageOps 全量、CropActivity 全量、Ui/HedEdge/GridOverlay 等），修 4 处 bug、1 处玩法异常\n1. 【相册图片方向躺倒】loadBitmap 对 content:// 图片直接把 EXIF 方向当成 0，而 BitmapFactory 解码流不会应用 EXIF 方向，传感器横放拍的照片从相册导进来是歪的 → 改用 ExifInterface(InputStream) 读取流的方向，按 90/180/270 旋转\n2. 【证件照被「增强」洗灰】裁剪页「增强」按钮无条件套「去阴影」，证件模式下会把身份证浅底和国徽洗成灰白 → 证件模式改用轻度「增强」滤镜，保留原色\n3. 顺带核对：导出长图/PDF 的临时文件改名、PdfDocument 异常路径 close、boxMean 分带滑窗、blew/dewarp/autoDeskew 的 OOM 兜底、HedEdge 同步块与复用缓冲、keepExports 额度算法、classify 证件比例带、trimWhite 探针尺寸重算均无问题\n4. 221 个单测全绿，lint 0 Error，正式签名打包 18.2MB（versionCode 141 / 1.9.99）\n"
+  "versionCode": 142,
+  "versionName": "1.9.100",
+  "downloadUrl": "https://my.feishu.cn/file/WujRbnAXjoOWoVxPpRXcbNXPnPg",
+  "notes": "第十四轮逐个通读剩余全部代码（Ocr/Tables/Csv/Xlsx/Docx/Gallery/ScannerOverlay/Thumbs/DocStore/CameraActivity/ToolActivity），修 3 处 bug、1 处数据丢失风险
+1. 【页序调整重启后丢失】DocStore.signature() 只比「页数」不比页名：上下移页后页数没变，save() 被指纹短路跳过，重启后页序又变回原样 → 指纹里加入页名串（顺带补上 type）
+2. 【删文档可能删不掉索引】delete() 用 docs.remove(doc)，Doc 是 data class，equals 连 pages 列表一起比，传入快照（页数已变）就删不掉，索引里留下幽灵文档 → 改 removeAll { it.id == doc.id }
+3. 【转屏重复导出 / 重复处理】DocActivity 的 export=pdf extra 每次 onCreate 都重读，旋转屏幕后会再弹一次导出框 → 读一次就 removeExtra（takeExportExtra）
+4. 复核无问题：Ocr 三个入口的取消与位图回收、recognizeBest 的 180° 补识与 CancellationException 透传、format 段落合并、Tables 列聚类（左边界+右边界双重归列）、Csv 注入中和与纯数字例外、Xlsx numeric 全部文本保护规则、Docx tab run 与 sanitizeXml、Gallery IS_PENDING 与 legacy 兜底、Thumbs 门闩/stampCache/prune 两轮、CameraActivity 连拍择优与 importBatch 的 ok 计数
+5. 221 个单测全绿，lint 0 Error，正式签名打包 18.2MB（versionCode 142 / 1.9.100）\n"
 }
