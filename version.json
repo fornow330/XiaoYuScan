@@ -6,7 +6,7 @@
 1. 【批注保存降分辨率】AnnotateActivity 预览按 2200 长边采样，保存时直接拿它当底图写回，原页（拍照 2400）被永久降质 → 保存按原文件重解码，失败才退回预览图，并在 finally 里回收
 2. 【转圈框泄漏】Ui.loading() 每次 show 都在 decorView 上挂一个 OnAttachStateChangeListener 且从不摘除，一个页面里做十几次导出就攒十几个 Dialog 不放 → dismiss 时摘掉监听
 3. 【玩法异常】文档列表多选时点顶部「已选 N 项 ▾」弹的是「排序与筛选」，用户以为选择丢了 → 多选时改为清空选择，文案改成「已选 N 项 ✕」
-4. 【信息错误】putCategory: DocsActivity 计数栏 sortLabel() 只写「仅星标」，开着「只看私密」仍显示「按时间」 → 补「· 仅私密」
+4. 【信息错误】DocsActivity 计数栏 sortLabel() 只写「仅星标」，开着「只看私密」仍显示「按时间」 → 补「· 仅私密」
 5. 复核无问题：QuadCropView 的凸性/可用性校验与坐标复用、LineQuads 的投票累加与线重建、SignatureView 的笔画保存与导出裁切、PdfPrint 的页范围重排与临时文件清理、SearchQuery 的引号短语与代理对截断、HedEdge 的整体加锁、QuadDetector 的收边/补边判据与掩膜复用
 6. 221 个单测全绿，lint 0 Error，正式签名打包 18.2MB（versionCode 144 / 1.9.102）\n"
 }
