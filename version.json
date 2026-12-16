@@ -1,14 +1,14 @@
 {
-  "versionCode": 146,
-  "versionName": "1.9.104",
-  "downloadUrl": "https://my.feishu.cn/file/InV1boUo2ocHufxvcyZc3oNLnrb",
-  "notes": "第十八轮逐个通读 CameraActivity / OcrActivity / MainActivity / CropActivity / DocStore / Gallery / Watermark / Dates / DocSort / PageRange / FileRotation / UpdateChecker / SignatureActivity / ScannerOverlayView / GridOverlayView / Thumbs / Ui / Xlsx / Csv / Docx / Ocr / Tables / AndroidManifest 与实际行为比对，修 6 处
-1. 【根因级信息错误】全应用从来没有申请过 WRITE_EXTERNAL_STORAGE 的运行时授权（清单里只声明了 maxSdkVersion=28）。Android 7~9 上点「保存到相册」实际落进应用私有图片目录，提示却写「已保存到相册 Pictures/XiaoYuScan」，用户去相册翻永远找不到 → MainActivity 启动时在 API≤28 上申请该权限，未授权时明说图片会先在应用自己的目录
-2. 【文案与真实位置不符】ImageOps.saveToGallery / saveFileToGallery 把 Gallery 返回的落点压成了 Boolean，DocActivity 单页导出、长图导出、页码范围导出图片和 DocsActivity 批量长图、ToolActivity 保存都硬编码「相册 Pictures/XiaoYuScan」→ 两个函数改为返回真实位置，5 处提示按返回值写（可能是「应用图片目录」）
-3. 【假提示】没有闪光灯单元的机型点手电筒：enableTorch 静默失败，图标照样点亮并提示「手电筒已打开」→ 先判 cameraInfo.hasFlashUnit()，失败回滚状态并说明原因
-4. 【框不消失】相机切模式/重进页面时计数器清零了，但上一帧的橙框还挂在预览上（最长 0.9 秒才被 onMiss 撤掉），会被当成本次识别结果 → updateModeTitle 里一起清 overlay 并复位 lastQuadAt/lastAnalyzed
-5. 【提示与内容不同步】OcrActivity 从相机「文字提取」带 preset 进来时顶部还是布局占位「轻松文本可编辑」，不算字数、改字也不刷新 → 补 setHint
-6. 【按钮留着没用】OcrActivity 原图解码失败时预览已隐藏，但「隐藏图片 ∧」按钮还在，点它只让文字区上下跳 → 一并隐藏
-7. 复核无问题：DocStore 的 uniquePageName 原子占位 / writePage 先 tmp 后 rename / delete 按 id 移除 / restore 双重校验与页序过滤 / appendTrash 超额只丢真删掉的 / signature 含页名串与正文哈希；CropActivity 的 previewToken 代数、证件合成 OOM 不回收原图、onSaveInstanceState 只存 quad+filter；Gallery 的 IS_PENDING 与 update<=0 判失败、legacy 三级回退；Thumbs 的 inflight 3 秒自解与 stampCache；UpdateChecker 七线路并发与 512KB 上限；Xlsx 列名与数字判定、Docx 的 XML 非法字符过滤；Manifest 权限克制（无存储权限也能跑）
-8. 221 个单测全绿，lint 0 Error，正式签名打包 18,190,718 字节（versionCode 146 / 1.9.104）\n"
+  "versionCode": 147,
+  "versionName": "1.9.105",
+  "downloadUrl": "https://my.feishu.cn/file/Tm7Ebpse9o2fO1xROb4cwLkxnbh",
+  "notes": "第十九轮逐个通读 CameraActivity / OcrActivity / MainActivity / CropActivity / DocStore / Gallery / AnnotateActivity / TrashActivity / ImageOps / 布局文案 与实际行为比对，修 5 处
+1. 【私密文档可绕过验证】AnnotateActivity 完全没有二次验证（DocActivity 有 onStart 重新上锁 + 遮罩）：在文档页输过密码进批注页后，切后台再回来，批注页的照片原样亮在屏幕上，等于绕过「切 App 再回来要验证」这条承诺 → 补 onStart 重验 + 全屏遮罩（连笔画层一起盖住），从文档页带 verified 进来时不必重复弹框
+2. 【同上，正文页】OcrActivity 私密文档只加了 FLAG_SECURE（防截屏），切后台回来正文照样明晃晃摆着 → 补遮罩 + onStart 重验，同样支持带 verified 进入
+3. 【恢复后私密标记丢了】回收站记录 Trashed 不存 star / secret，restore 出来的文档一律「没星标、不私密」：一份锁着的合同删掉再恢复就变成谁都能直接打开的文档 → Trashed 增 star/secret 字段（optBoolean 兼容老索引），restore 按记录还原
+4. 【文案与实际不符】回收站提示写「保留一段时间」，实际按条数保留，第 41 份被删时最早那份立刻彻底清掉 → 改为「最多保留 40 项，超出后最早删除的会被彻底清掉」，私密文档恢复时弹窗明说「仍是私密文档」
+5. 【大图 OOM】ImageOps.decodeWithSample 在个别相册/网盘 provider 上边界解码拿不到尺寸（outWidth=-1），旧逻辑 sample 停在 1 直接按整幅原图解码，几千万像素照片导入就爆内存 → 先按 1/8 探解拿真实尺寸再重算采样率，探解那张用完立即回收
+6. 复核无问题：TrashActivity 恢复/彻底删除的失败兜底与占用提示、emptyTrash 计数；DocsActivity 排序筛选落盘与搜索代数、签名含 query/selSig；DocActivity onStart 重锁与遮罩；DocStore 回收站索引 tmp→rename 与双重校验；Gallery IS_PENDING 判失败；Thumbs 缓存与 inflight；布局文案与 9 种滤镜口径一致
+7. 221 个单测全绿，lint 0 Error，正式签名打包 18,194,814 字节（versionCode 147 / 1.9.105）
+"
 }
