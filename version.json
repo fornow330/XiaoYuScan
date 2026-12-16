@@ -1,11 +1,10 @@
 {
-  "versionCode": 142,
-  "versionName": "1.9.100",
-  "downloadUrl": "https://my.feishu.cn/file/WujRbnAXjoOWoVxPpRXcbNXPnPg",
-  "notes": "第十四轮逐个通读剩余全部代码（Ocr/Tables/Csv/Xlsx/Docx/Gallery/ScannerOverlay/Thumbs/DocStore/CameraActivity/ToolActivity），修 3 处 bug、1 处数据丢失风险
-1. 【页序调整重启后丢失】DocStore.signature() 只比「页数」不比页名：上下移页后页数没变，save() 被指纹短路跳过，重启后页序又变回原样 → 指纹里加入页名串（顺带补上 type）
-2. 【删文档可能删不掉索引】delete() 用 docs.remove(doc)，Doc 是 data class，equals 连 pages 列表一起比，传入快照（页数已变）就删不掉，索引里留下幽灵文档 → 改 removeAll { it.id == doc.id }
-3. 【转屏重复导出 / 重复处理】DocActivity 的 export=pdf extra 每次 onCreate 都重读，旋转屏幕后会再弹一次导出框 → 读一次就 removeExtra（takeExportExtra）
-4. 复核无问题：Ocr 三个入口的取消与位图回收、recognizeBest 的 180° 补识与 CancellationException 透传、format 段落合并、Tables 列聚类（左边界+右边界双重归列）、Csv 注入中和与纯数字例外、Xlsx numeric 全部文本保护规则、Docx tab run 与 sanitizeXml、Gallery IS_PENDING 与 legacy 兜底、Thumbs 门闩/stampCache/prune 两轮、CameraActivity 连拍择优与 importBatch 的 ok 计数
-5. 221 个单测全绿，lint 0 Error，正式签名打包 18.2MB（versionCode 142 / 1.9.100）\n"
+  "versionCode": 143,
+  "versionName": "1.9.101",
+  "downloadUrl": "https://my.feishu.cn/file/YLmhbx8WuooMeOxWuRYchI8snHb",
+  "notes": "第十五轮逐个通读 PageRange/Dates/DocSort/FileRotation/Watermark/DocActivity 剩余段/DocsActivity 120-345/AnnotateActivity 与 QuadDetector 尾段（downsample/blur/dilate/components/凸包/DP/otsu），修 2 处
+1. 【批注保存会把页面降分辨率】AnnotateActivity 预览按 2200 长边采样，保存时直接拿这张预览图当底图写回，原页（拍照 2400）被降质 → 保存改为按原文件重新解码（失败才退回预览图），并确保解码图必被回收
+2. 【筛选信息错误】DocsActivity 计数栏 sortLabel() 只写「仅星标」，开了「只看私密」仍显示「按时间」，用户以为筛选没生效 → 补「· 仅私密」（组合筛选也一样）
+3. 复核无问题：PageRange 的全角/补边/label 去重、Dates 跨年、DocSort 拼音 Collator、FileRotation 两处门槛、Watermark OOM 退化、DocActivity 的 sharePage/previewPage/askRangeThenExport、DocsActivity 搜索防抖与行签名、QuadDetector 的组件栈容量与积分图长度判定
+4. 221 个单测全绿，lint 0 Error，正式签名打包 18.2MB（versionCode 143 / 1.9.101）\n"
 }
