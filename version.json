@@ -1,12 +1,12 @@
 {
-  "versionCode": 144,
-  "versionName": "1.9.102",
-  "downloadUrl": "https://my.feishu.cn/file/SBokb4T9WoWvHGxlgQ0cEJXinLf",
-  "notes": "第十六轮补读 QuadCropView / LineQuads / Ui / SignatureView / PdfPrint / SearchQuery / HedEdge / QuadDetector 中段（snapSides/growToSurfaceEdge/separatesFromInterior/outerProfile/frameBackground/regionCandidates/trimByProjection/fillHoles/quadFromHull/minAreaQuad），修 4 处
-1. 【批注保存降分辨率】AnnotateActivity 预览按 2200 长边采样，保存时直接拿它当底图写回，原页（拍照 2400）被永久降质 → 保存按原文件重解码，失败才退回预览图，并在 finally 里回收
-2. 【转圈框泄漏】Ui.loading() 每次 show 都在 decorView 上挂一个 OnAttachStateChangeListener 且从不摘除，一个页面里做十几次导出就攒十几个 Dialog 不放 → dismiss 时摘掉监听
-3. 【玩法异常】文档列表多选时点顶部「已选 N 项 ▾」弹的是「排序与筛选」，用户以为选择丢了 → 多选时改为清空选择，文案改成「已选 N 项 ✕」
-4. 【信息错误】DocsActivity 计数栏 sortLabel() 只写「仅星标」，开着「只看私密」仍显示「按时间」 → 补「· 仅私密」
-5. 复核无问题：QuadCropView 的凸性/可用性校验与坐标复用、LineQuads 的投票累加与线重建、SignatureView 的笔画保存与导出裁切、PdfPrint 的页范围重排与临时文件清理、SearchQuery 的引号短语与代理对截断、HedEdge 的整体加锁、QuadDetector 的收边/补边判据与掩膜复用
-6. 221 个单测全绿，lint 0 Error，正式签名打包 18.2MB（versionCode 144 / 1.9.102）\n"
+  "versionCode": 145,
+  "versionName": "1.9.103",
+  "downloadUrl": "https://my.feishu.cn/file/E2wobswZLoUeSLxXME9cYHjpnjc",
+  "notes": "第十七轮逐个检查 DocsActivity(全) / DocActivity(585-1275) / ToolActivity(全) / TrashActivity / MineActivity 文案与实测比对，修 4 处
+1. 【空反馈】DocActivity.rename() 把名字清空后点「保存」什么都不发生，用户以为改名失败 → 补「名字不能为空」提示（与列表页一致）
+2. 【截断口径不一致】DocsActivity 重命名按 codePoint 判定超 40 字，却用 truncateSafe 按 UTF-16 单元切，带 emoji 时提示「已截到 40 字」实际只留 38 字 → 改为 offsetByCodePoints 切
+3. 【文案不一致】多选时点选一份后顶部计数变回「已选 N 项」（没有 ✕），与刷新后的「✕」不一致 → 统一带 ✕
+4. 【信息与行为不符】ToolActivity 压缩档位注释写「记住上次选的」，实际只在字段里记，退出工具页再进又回到「标准」→ 落 SharedPreferences
+5. 复核无问题：DocsActivity 的排序筛选持久化/行签名代数校验/批量合并与删除的失败语义/私密文档导出排除、DocActivity 的页码范围/三档清晰度/水印逐页回收/拆分半成品清理/私密验证与 FLAG_SECURE、ToolActivity 的 process 代数与位图回收、TrashActivity 的恢复半成品文案、MineActivity 的 9 种滤镜与 8 条技巧文案
+6. 221 个单测全绿，lint 0 Error，正式签名打包 18.2MB（versionCode 145 / 1.9.103）\n"
 }
