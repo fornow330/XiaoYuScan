@@ -1,12 +1,14 @@
 {
-  "versionCode": 145,
-  "versionName": "1.9.103",
-  "downloadUrl": "https://my.feishu.cn/file/E2wobswZLoUeSLxXME9cYHjpnjc",
-  "notes": "第十七轮逐个检查 DocsActivity(全) / DocActivity(585-1275) / ToolActivity(全) / TrashActivity / MineActivity 文案与实测比对，修 4 处
-1. 【空反馈】DocActivity.rename() 把名字清空后点「保存」什么都不发生，用户以为改名失败 → 补「名字不能为空」提示（与列表页一致）
-2. 【截断口径不一致】DocsActivity 重命名按 codePoint 判定超 40 字，却用 truncateSafe 按 UTF-16 单元切，带 emoji 时提示「已截到 40 字」实际只留 38 字 → 改为 offsetByCodePoints 切
-3. 【文案不一致】多选时点选一份后顶部计数变回「已选 N 项」（没有 ✕），与刷新后的「✕」不一致 → 统一带 ✕
-4. 【信息与行为不符】ToolActivity 压缩档位注释写「记住上次选的」，实际只在字段里记，退出工具页再进又回到「标准」→ 落 SharedPreferences
-5. 复核无问题：DocsActivity 的排序筛选持久化/行签名代数校验/批量合并与删除的失败语义/私密文档导出排除、DocActivity 的页码范围/三档清晰度/水印逐页回收/拆分半成品清理/私密验证与 FLAG_SECURE、ToolActivity 的 process 代数与位图回收、TrashActivity 的恢复半成品文案、MineActivity 的 9 种滤镜与 8 条技巧文案
-6. 221 个单测全绿，lint 0 Error，正式签名打包 18.2MB（versionCode 145 / 1.9.103）\n"
+  "versionCode": 146,
+  "versionName": "1.9.104",
+  "downloadUrl": "https://my.feishu.cn/file/InV1boUo2ocHufxvcyZc3oNLnrb",
+  "notes": "第十八轮逐个通读 CameraActivity / OcrActivity / MainActivity / CropActivity / DocStore / Gallery / Watermark / Dates / DocSort / PageRange / FileRotation / UpdateChecker / SignatureActivity / ScannerOverlayView / GridOverlayView / Thumbs / Ui / Xlsx / Csv / Docx / Ocr / Tables / AndroidManifest 与实际行为比对，修 6 处
+1. 【根因级信息错误】全应用从来没有申请过 WRITE_EXTERNAL_STORAGE 的运行时授权（清单里只声明了 maxSdkVersion=28）。Android 7~9 上点「保存到相册」实际落进应用私有图片目录，提示却写「已保存到相册 Pictures/XiaoYuScan」，用户去相册翻永远找不到 → MainActivity 启动时在 API≤28 上申请该权限，未授权时明说图片会先在应用自己的目录
+2. 【文案与真实位置不符】ImageOps.saveToGallery / saveFileToGallery 把 Gallery 返回的落点压成了 Boolean，DocActivity 单页导出、长图导出、页码范围导出图片和 DocsActivity 批量长图、ToolActivity 保存都硬编码「相册 Pictures/XiaoYuScan」→ 两个函数改为返回真实位置，5 处提示按返回值写（可能是「应用图片目录」）
+3. 【假提示】没有闪光灯单元的机型点手电筒：enableTorch 静默失败，图标照样点亮并提示「手电筒已打开」→ 先判 cameraInfo.hasFlashUnit()，失败回滚状态并说明原因
+4. 【框不消失】相机切模式/重进页面时计数器清零了，但上一帧的橙框还挂在预览上（最长 0.9 秒才被 onMiss 撤掉），会被当成本次识别结果 → updateModeTitle 里一起清 overlay 并复位 lastQuadAt/lastAnalyzed
+5. 【提示与内容不同步】OcrActivity 从相机「文字提取」带 preset 进来时顶部还是布局占位「轻松文本可编辑」，不算字数、改字也不刷新 → 补 setHint
+6. 【按钮留着没用】OcrActivity 原图解码失败时预览已隐藏，但「隐藏图片 ∧」按钮还在，点它只让文字区上下跳 → 一并隐藏
+7. 复核无问题：DocStore 的 uniquePageName 原子占位 / writePage 先 tmp 后 rename / delete 按 id 移除 / restore 双重校验与页序过滤 / appendTrash 超额只丢真删掉的 / signature 含页名串与正文哈希；CropActivity 的 previewToken 代数、证件合成 OOM 不回收原图、onSaveInstanceState 只存 quad+filter；Gallery 的 IS_PENDING 与 update<=0 判失败、legacy 三级回退；Thumbs 的 inflight 3 秒自解与 stampCache；UpdateChecker 七线路并发与 512KB 上限；Xlsx 列名与数字判定、Docx 的 XML 非法字符过滤；Manifest 权限克制（无存储权限也能跑）
+8. 221 个单测全绿，lint 0 Error，正式签名打包 18,190,718 字节（versionCode 146 / 1.9.104）\n"
 }
