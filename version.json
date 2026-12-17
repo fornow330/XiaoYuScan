@@ -1,14 +1,14 @@
 {
-  "versionCode": 147,
-  "versionName": "1.9.105",
-  "downloadUrl": "https://my.feishu.cn/file/Tm7Ebpse9o2fO1xROb4cwLkxnbh",
-  "notes": "第十九轮逐个通读 CameraActivity / OcrActivity / MainActivity / CropActivity / DocStore / Gallery / AnnotateActivity / TrashActivity / ImageOps / 布局文案 与实际行为比对，修 5 处
-1. 【私密文档可绕过验证】AnnotateActivity 完全没有二次验证（DocActivity 有 onStart 重新上锁 + 遮罩）：在文档页输过密码进批注页后，切后台再回来，批注页的照片原样亮在屏幕上，等于绕过「切 App 再回来要验证」这条承诺 → 补 onStart 重验 + 全屏遮罩（连笔画层一起盖住），从文档页带 verified 进来时不必重复弹框
-2. 【同上，正文页】OcrActivity 私密文档只加了 FLAG_SECURE（防截屏），切后台回来正文照样明晃晃摆着 → 补遮罩 + onStart 重验，同样支持带 verified 进入
-3. 【恢复后私密标记丢了】回收站记录 Trashed 不存 star / secret，restore 出来的文档一律「没星标、不私密」：一份锁着的合同删掉再恢复就变成谁都能直接打开的文档 → Trashed 增 star/secret 字段（optBoolean 兼容老索引），restore 按记录还原
-4. 【文案与实际不符】回收站提示写「保留一段时间」，实际按条数保留，第 41 份被删时最早那份立刻彻底清掉 → 改为「最多保留 40 项，超出后最早删除的会被彻底清掉」，私密文档恢复时弹窗明说「仍是私密文档」
-5. 【大图 OOM】ImageOps.decodeWithSample 在个别相册/网盘 provider 上边界解码拿不到尺寸（outWidth=-1），旧逻辑 sample 停在 1 直接按整幅原图解码，几千万像素照片导入就爆内存 → 先按 1/8 探解拿真实尺寸再重算采样率，探解那张用完立即回收
-6. 复核无问题：TrashActivity 恢复/彻底删除的失败兜底与占用提示、emptyTrash 计数；DocsActivity 排序筛选落盘与搜索代数、签名含 query/selSig；DocActivity onStart 重锁与遮罩；DocStore 回收站索引 tmp→rename 与双重校验；Gallery IS_PENDING 判失败；Thumbs 缓存与 inflight；布局文案与 9 种滤镜口径一致
-7. 221 个单测全绿，lint 0 Error，正式签名打包 18,194,814 字节（versionCode 147 / 1.9.105）
+  "versionCode": 148,
+  "versionName": "1.9.106",
+  "downloadUrl": "https://my.feishu.cn/file/RGpTbYZgCoB651xMSqZcZdflnld",
+  "notes": "第二十轮逐个通读 App / SearchQuery / PdfPrint / SignatureView / QuadCropView / DocStore（索引与页文件、回收站、拆分合并）/ DocActivity（导出、拆分、打印、OCR、改名、私密）/ CameraActivity（暗光自动手电筒、连拍、批量导入、原始帧）/ CropActivity（保存与连拍回相机）/ Dates / 布局文案，修 5 处
+1. 【假提示 + 刷屏】暗光连续 4 帧时自动开手电筒：没有闪光灯单元的机型上 enableTorch 必然失败，代码照样弹「已自动打开手电筒」、还把 darkStreak 清零，于是每再攒 4 帧又弹一次，一路黑着提示手电已开 → 先判 cameraInfo.hasFlashUnit()，没有就停在阈值不再提示，也不再谎报
+2. 【回收站渣记录】首拍失败（CropActivity）和相册批量导入全失败（CameraActivity）都只调 delete()，空文档被挪进回收站，回收站里多出一条「0 页、点了也恢复不了」的记录 → 两处改成 delete 后接着 deleteForever
+3. 【同上，老残留】readTrash 读到 0 页记录（历史遗留）仍会列出来、点恢复必失败 → 读到 0 页就删记录和空目录，不进列表
+4. 【单页多弹一层】文档只有 1 页时点「导出图片」仍先弹页码范围框，填什么都不影响 → 单页直接导出，和导出 PDF 的判断保持一致
+5. 【单测补强】回收站新增 3 个用例：恢复后 secret/star 必须保持、重读索引后 secret 仍在、0 页记录不进列表也恢复不出来（221 → 224）
+6. 复核无问题：DocStore 索引 tmp→rename、按目录读不出时保留索引、uniquePageName 原子占位、writePage 写失败删占位、dropPagesFrom 先落盘再删图、appendFrom 复制失败删占位；SearchQuery 引号短语与代理对下标的处理；PdfPrint 打印页码范围按选择重排、临时 PDF 用完即删；SignatureView 笔画坐标夹取与空签名判定；QuadCropView 凸性校验与退化退回整幅；Dates 跨年不显示「昨天」
+7. 224 个单测全绿、lint 0 Error、正式签名打包 18,194,814 字节（versionCode 148 / 1.9.106）
 "
 }
