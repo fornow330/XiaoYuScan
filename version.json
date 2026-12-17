@@ -1,14 +1,13 @@
 {
-  "versionCode": 148,
-  "versionName": "1.9.106",
-  "downloadUrl": "https://my.feishu.cn/file/RGpTbYZgCoB651xMSqZcZdflnld",
-  "notes": "第二十轮逐个通读 App / SearchQuery / PdfPrint / SignatureView / QuadCropView / DocStore（索引与页文件、回收站、拆分合并）/ DocActivity（导出、拆分、打印、OCR、改名、私密）/ CameraActivity（暗光自动手电筒、连拍、批量导入、原始帧）/ CropActivity（保存与连拍回相机）/ Dates / 布局文案，修 5 处
-1. 【假提示 + 刷屏】暗光连续 4 帧时自动开手电筒：没有闪光灯单元的机型上 enableTorch 必然失败，代码照样弹「已自动打开手电筒」、还把 darkStreak 清零，于是每再攒 4 帧又弹一次，一路黑着提示手电已开 → 先判 cameraInfo.hasFlashUnit()，没有就停在阈值不再提示，也不再谎报
-2. 【回收站渣记录】首拍失败（CropActivity）和相册批量导入全失败（CameraActivity）都只调 delete()，空文档被挪进回收站，回收站里多出一条「0 页、点了也恢复不了」的记录 → 两处改成 delete 后接着 deleteForever
-3. 【同上，老残留】readTrash 读到 0 页记录（历史遗留）仍会列出来、点恢复必失败 → 读到 0 页就删记录和空目录，不进列表
-4. 【单页多弹一层】文档只有 1 页时点「导出图片」仍先弹页码范围框，填什么都不影响 → 单页直接导出，和导出 PDF 的判断保持一致
-5. 【单测补强】回收站新增 3 个用例：恢复后 secret/star 必须保持、重读索引后 secret 仍在、0 页记录不进列表也恢复不出来（221 → 224）
-6. 复核无问题：DocStore 索引 tmp→rename、按目录读不出时保留索引、uniquePageName 原子占位、writePage 写失败删占位、dropPagesFrom 先落盘再删图、appendFrom 复制失败删占位；SearchQuery 引号短语与代理对下标的处理；PdfPrint 打印页码范围按选择重排、临时 PDF 用完即删；SignatureView 笔画坐标夹取与空签名判定；QuadCropView 凸性校验与退化退回整幅；Dates 跨年不显示「昨天」
-7. 224 个单测全绿、lint 0 Error、正式签名打包 18,194,814 字节（versionCode 148 / 1.9.106）
+  "versionCode": 149,
+  "versionName": "1.9.107",
+  "downloadUrl": "https://my.feishu.cn/file/EGQ7bSRFBoCgS7xDe7GccUvbnab",
+  "notes": "第二十一轮逐个通读 ToolActivity（保存/分享/导出/证件照/压缩）、SignatureActivity、OcrActivity（正文恢复与私密）、ScannerOverlayView / MainActivity / PageRange / ImageOps 滤镜链 / Ocr 版面整理，修 4 处
+1. 【点一下就闪退】工具页「保存到相册」：编码那几十毫秒里用户点「相册」换图，process() 会把 resultBitmap 回收，再压一次抛 IllegalStateException，协程没兜直接崩 → 保存那条路径补 runCatching，失败按「保存失败」处理；分享那条早就兜过了，两处行为对齐
+2. 【签名找不到】签名页保存后只写进 filesDir/exports 并提示「已保存到应用文件」，相册里翻不到、换机就没了 → 保存后同时写一份进相册，提示改成真实落点（相册写入失败就退回原提示并说明可分享）
+3. 【私密正文多留一份】识别页旋转恢复时把私密文档正文写进 cacheDir/ocr_session.txt，读回来之后没删 → 读完即删，退出时照旧再删一次
+4. 【注释与行为相反】工具页压缩分支写死「长边 1600、质量 80」，实际走用户选的档位（2000/1600/1280/1080）→ 注释改成按档位说明
+5. 复核无问题：ScannerOverlayView 的 fitCenter 映射与 A4 引导框、MainActivity 最近扫描签名（含页数/首页 mtime/私密位）、PageRange 全角数字与区间裁剪、applyFilter inPlace 只对 ARGB_8888 写回、CropActivity 预览 token 过期结果回收、Ocr 版面整理的空行与英文续行补空格
+6. 224 个单测全绿、lint 0 Error、正式签名打包 18,194,814 字节（versionCode 149 / 1.9.107）
 "
 }
