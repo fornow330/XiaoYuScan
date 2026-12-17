@@ -1,13 +1,6 @@
 {
-  "versionCode": 150,
-  "versionName": "1.9.108",
-  "downloadUrl": "https://my.feishu.cn/file/FIqqbDdtjoq734x5EzSc5OFVnxh",
-  "notes": "第二十二轮逐个通读 CropActivity（预设预览/旋转/保存/证件正反面/添加一页）、TrashActivity 全文、DocsActivity 列表与搜索/排序/多选、CameraActivity 取景开关与快门连拍、MainActivity 小贴士与最近扫描、ImageOps 解码与 EXIF/边缘推断/透视矫正、App 清理与崩溃日志，修 4 处
-1. 【同一页替换会闪退】裁剪页「这页和上一页几乎一样 → 替换上一页」：store.replacePage 会读写页文件，磁盘满/页被系统清掉就抛 IOException，反面合成与正面排版两条替换路径都兜了 runCatching，唯独这条没兜，异常把协程打挂＝闪退 → 补 runCatching，失败提示「替换失败，这一页仍是原图」
-2. 【彻底删除闪退】回收站「彻底删除」调 deleteForever，删完还要重写 index.json，磁盘写满时抛 IO 异常 → 补 runCatching，删不掉按原提示「文件仍被占用」
-3. 【清空回收站闪退】同一坑，emptyTrash 收尾也重写索引 → 补 runCatching，返回 0 项时不会再假装「已清空」
-4. 【多选时误删单份】列表多选状态下行尾那个「删除」仍然只删这一份：正在批量选十份，手滑点到行尾就把单份删了，和底部「批量删除」语义打架 → 多选时收起行尾删除按钮，此时点它等同切换选中，删除只走底部批量栏
-5. 复核无问题：CameraActivity 快门 2/3 张择优与 capturing 复位、连拍全失败清空目录、模式/画质/自动裁边开关的真实生效时机；DocsActivity 搜索 150ms 防抖与代数校验、行签名含 query/多选/星标、私密行不解码缩略图；ImageOps 采样解码与 content:// 流的 EXIF 旋转、warp 的 OOM 降级、applyFilter 的 inPlace 条件；TrashActivity 恢复文案与 40 项上限提示；App 递归清理保留 samples、崩溃日志只留 3 份
-6. 224 个单测全绿、lint 0 Error、正式签名打包 18,194,814 字节（versionCode 150 / 1.9.108）
-"
+  "versionCode": 151,
+  "versionName": "1.9.109",
+  "downloadUrl": "https://my.feishu.cn/file/QzqjbLJVzo7yufx4R82c2w35nxg",
+  "notes": "第二十三轮续做：逐行通读 LineQuads 全文、DocsActivity 多选与批量操作段、DocActivity 更多菜单与私密切换、MineActivity 诊断打包与崩溃日志、CameraActivity 原始帧保存、SignatureView 笔迹采集与导出、Gallery 保存落点、CropActivity 滤镜按钮，修 4 处\n1. 【裁剪页默认滤镜自相矛盾】底部「增强」按钮只改当前 preview 用的 filter，不写 lastFilter：同一个文档文本页，进一次默认「去阴影」、再进一次又变别的，而滤镜条点选是会记住的 → 按钮路径也落 SharedPreferences（证件模式仍固定只做轻度增强）\n2. 【多选/筛选状态切换后列表不重绘】列表刷新用行签名短路，签名里漏了「只看私密」开关：关掉筛选但可见行没变时（只剩一行私密文档的情形）签名相同，行背景与计数不跟着更新 → 签名补 onlySecret\n3. 【回收站行点两次】TrashActivity.row() 在 box 与 box 本身两处各注册了一次点击监听，后注册的覆盖前一个，纯属白挂 → 删掉冗余那一处\n4. 【保存落点文案不通顺】各页 toast 拼的是「已保存到$where」，Gallery 返回「相册 Pictures/XiaoYuScan」拼出来是「已保存到相册 Pictures/XiaoYuScan」，断句别扭 → 统一为「相册（Pictures/XiaoYuScan）」「下载（XiaoYuScan）」\n5. 复核无问题：LineQuads 累加器 ThreadLocal 复用与清零、tan 预算、角度/位置分组与最小间隙过滤、按 score 取前 2；SignatureView 的 MOVE 即置 hasInk、CANCEL 判 path 为空、clear 复位、导出 computeBounds 的 NaN/过小回退；MineActivity 诊断 zip 的 tmp→rename、临时 zip 只留 3 个、崩溃日志删除失败如实提示；CameraActivity 原始帧走 Gallery 落点并回收临时文件；DocsActivity 批量合并排除私密/复制为 0 时彻底删空文档、批量删除按真实成功计数\n6. 224 个单测全绿、lint 0 Error、正式签名打包 18,194,814 字节（versionCode 151 / 1.9.109）\n"
 }
