@@ -1,13 +1,13 @@
 {
-  "versionCode": 149,
-  "versionName": "1.9.107",
-  "downloadUrl": "https://my.feishu.cn/file/EGQ7bSRFBoCgS7xDe7GccUvbnab",
-  "notes": "第二十一轮逐个通读 ToolActivity（保存/分享/导出/证件照/压缩）、SignatureActivity、OcrActivity（正文恢复与私密）、ScannerOverlayView / MainActivity / PageRange / ImageOps 滤镜链 / Ocr 版面整理，修 4 处
-1. 【点一下就闪退】工具页「保存到相册」：编码那几十毫秒里用户点「相册」换图，process() 会把 resultBitmap 回收，再压一次抛 IllegalStateException，协程没兜直接崩 → 保存那条路径补 runCatching，失败按「保存失败」处理；分享那条早就兜过了，两处行为对齐
-2. 【签名找不到】签名页保存后只写进 filesDir/exports 并提示「已保存到应用文件」，相册里翻不到、换机就没了 → 保存后同时写一份进相册，提示改成真实落点（相册写入失败就退回原提示并说明可分享）
-3. 【私密正文多留一份】识别页旋转恢复时把私密文档正文写进 cacheDir/ocr_session.txt，读回来之后没删 → 读完即删，退出时照旧再删一次
-4. 【注释与行为相反】工具页压缩分支写死「长边 1600、质量 80」，实际走用户选的档位（2000/1600/1280/1080）→ 注释改成按档位说明
-5. 复核无问题：ScannerOverlayView 的 fitCenter 映射与 A4 引导框、MainActivity 最近扫描签名（含页数/首页 mtime/私密位）、PageRange 全角数字与区间裁剪、applyFilter inPlace 只对 ARGB_8888 写回、CropActivity 预览 token 过期结果回收、Ocr 版面整理的空行与英文续行补空格
-6. 224 个单测全绿、lint 0 Error、正式签名打包 18,194,814 字节（versionCode 149 / 1.9.107）
+  "versionCode": 150,
+  "versionName": "1.9.108",
+  "downloadUrl": "https://my.feishu.cn/file/FIqqbDdtjoq734x5EzSc5OFVnxh",
+  "notes": "第二十二轮逐个通读 CropActivity（预设预览/旋转/保存/证件正反面/添加一页）、TrashActivity 全文、DocsActivity 列表与搜索/排序/多选、CameraActivity 取景开关与快门连拍、MainActivity 小贴士与最近扫描、ImageOps 解码与 EXIF/边缘推断/透视矫正、App 清理与崩溃日志，修 4 处
+1. 【同一页替换会闪退】裁剪页「这页和上一页几乎一样 → 替换上一页」：store.replacePage 会读写页文件，磁盘满/页被系统清掉就抛 IOException，反面合成与正面排版两条替换路径都兜了 runCatching，唯独这条没兜，异常把协程打挂＝闪退 → 补 runCatching，失败提示「替换失败，这一页仍是原图」
+2. 【彻底删除闪退】回收站「彻底删除」调 deleteForever，删完还要重写 index.json，磁盘写满时抛 IO 异常 → 补 runCatching，删不掉按原提示「文件仍被占用」
+3. 【清空回收站闪退】同一坑，emptyTrash 收尾也重写索引 → 补 runCatching，返回 0 项时不会再假装「已清空」
+4. 【多选时误删单份】列表多选状态下行尾那个「删除」仍然只删这一份：正在批量选十份，手滑点到行尾就把单份删了，和底部「批量删除」语义打架 → 多选时收起行尾删除按钮，此时点它等同切换选中，删除只走底部批量栏
+5. 复核无问题：CameraActivity 快门 2/3 张择优与 capturing 复位、连拍全失败清空目录、模式/画质/自动裁边开关的真实生效时机；DocsActivity 搜索 150ms 防抖与代数校验、行签名含 query/多选/星标、私密行不解码缩略图；ImageOps 采样解码与 content:// 流的 EXIF 旋转、warp 的 OOM 降级、applyFilter 的 inPlace 条件；TrashActivity 恢复文案与 40 项上限提示；App 递归清理保留 samples、崩溃日志只留 3 份
+6. 224 个单测全绿、lint 0 Error、正式签名打包 18,194,814 字节（versionCode 150 / 1.9.108）
 "
 }
