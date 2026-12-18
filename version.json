@@ -1,1 +1,6 @@
-PLACEHOLDER
+{
+  "versionCode": 162,
+  "versionName": "1.9.120",
+  "downloadUrl": "https://my.feishu.cn/file/XIIIbBe3Wooljmxoc38cYE3Kndf",
+  "notes": "第三十四轮逐个通读 CropActivity 全 704 行（载入/预览代数/滤镜切换/证件两段式/批注入口/保存回收）、AnnotateActivity 全文、SignatureView 全文、Thumbs 全文、App 全文、Csv 全文、DocsActivity 列表刷新/多选/重命名/删除/片段渲染、DocActivity 插入页与删页收尾、ImageOps 裁边与导出段、SignatureActivity、MineActivity、UpdateChecker、DocStore、TrashActivity、PdfPrint、Ocr、LineQuads、DocSort、CameraActivity，修 3 处\n1. 【证件模式按钮写着「去阴影」，实际做的是「增强」】编辑页底部那颗按钮布局里文案写死「去阴影」，但证件模式（mode=id）点它设的是 F_ENHANCE（增强）：证件不能套去阴影，否则浅底和国徽会被洗成灰白。用户点「去阴影」得到「增强」，还会以为按钮没反应 → 进页面时按 mode 动态改标签，证件模式显示「增强」，普通文档仍是「去阴影」\n2. 【多选栏会卡在「已选 0 项」】选中的文档在别处被删（另一个入口删除、回收站恢复后列表重建）时，refresh() 只把选择集 retainAll 掉，多选栏还挂在底部写着「已选 0 项」、搜索框一直藏着，用户以为列表坏了 → 选择集被刷空时当场退回普通列表（直接复原多选栏与搜索框，不走 exitSelection 以免递归 refresh）\n3. 【每次裁边白算一个没人用的矩阵】ImageOps.warp 里先按整幅四边形建了一个 Matrix 并 setPolyToPoly，但后面真正绘制用的是按包围盒偏移后的 local 矩阵，这份矩阵从头到尾没被读过一次：每裁一页都白做一次 4 点求解 → 删掉这段死代码\n4. 复核无问题：CropActivity 的 imgLock 串行化与 busy 计数、previewToken 代数、writeJpeg 宽<8 拒绝、finishSingleId/askBackSide/saveDocPage 各路径位图回收；AnnotateActivity 的 drawingPage 标志与 onDestroy 回收时序、保存时按原文件重解码 2400、私密页 onStart 重新验证与遮罩；SignatureView 的 export 透明底与 cropToInk 回退、笔画 Bundle 恢复；Thumbs 的 inflight 门闩只摘自己那条、磁盘 tmp→rename、prune 两轮留最新一张；App 的 samples 豁免递归清理、崩溃日志只留 3 份；Csv 的 CSV 注入中和与 loose 分列一致性\n5. 224 个单测全绿、lint 0 Error、正式签名打包 18,198,954 字节、classes.dex md5 8c3e942ea2941b1f612b1bd8bbff318b（versionCode 162 / 1.9.120）\n"
+}
