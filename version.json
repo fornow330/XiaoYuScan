@@ -1,6 +1,6 @@
 {
-  "versionCode": 158,
-  "versionName": "1.9.116",
-  "downloadUrl": "https://my.feishu.cn/file/G9RubDRAgohy2uxsNnOcya7fn0c",
-  "notes": "第三十轮逐个通读 UpdateChecker、PageRange、Dates、SearchQuery、Watermark、MineActivity 检查更新/诊断打包、LineQuads 全文、Thumbs 前段，修 2 处\n1. 【竖构图下左边斜边的证据被整条丢掉，框认不出来】LineQuads 的累加窗口写死在 [-0.2·gw, 1.2·gw]：b = x - y·tanθ 对真实直线是常数，范围本该是 [-gh·tan, gw + gh·tan]，而 24° 时 tan≈0.445。相机是 3:4 竖构图（gh 比 gw 大），纸的左下边 b 会算到 -0.4·gh 附近，落在窗口外，那一条线的投票全部被静默丢弃，左边界只能靠贴边外扩猜 → 把窗口改成按两条边的真实跨度开（[-cross·0.46, size + cross·0.46]），累加与解码共用同一个 bWindow，宁可格子粗一点也不丢线\n2. 【页菜单「预览」会越界崩溃】showPageMenu 直接用 doc.pages[position] 取页名，页面列表在别处被改动（并发删除/回收）时下标越界 → 改成 getOrNull，取不到就提示「这一页已经不在了」\n3. 复核无问题：检查更新的 7 线路并发 + 6 秒 deadline + 取最大 versionCode、10 分钟缓存、忽略版本按 code 相等判定；诊断 zip 只留最近 3 个、条目复制失败也关条目、写盘失败删半截包；PageRange 全角归一与补全；Dates 跨年带年份；SearchQuery 引号短语/不配对右引号/区间合并不重叠；Watermark OOM 退化为原图、字号随页宽\n4. 224 个单测全绿、lint 0 Error、正式签名打包 18,194,854 字节（versionCode 158 / 1.9.116）\n"
+  "versionCode": 159,
+  "versionName": "1.9.117",
+  "downloadUrl": "https://my.feishu.cn/file/GRyMbhMWfouIsSxxoq0cTeEJnue",
+  "notes": "第三十一轮逐个通读 DocsActivity 批量合并/批量导出三路、MainActivity 全文、AnnotateActivity 全文、CameraActivity 连拍与 importBatch、Docx/Xlsx 全文、Thumbs 后半、Ui 全文、ImageOps 的长图/PDF/A4 导出段、App 初始化，修 3 处\n1. 【私密文档挡住合并时提示说错原因】选了三本但其中两本是私密时，程序说「至少选两本文档才能合并」，用户数着选了 3 本会以为程序读不懂选择 → 分开两种文案：「私密文档不能参与合并（已跳过 N 份），最少要选两本普通文档」/「至少选两本文档才能合并」，并且只在能继续合并时才弹「已跳过 N 份私密文档」\n2. 【全是没有页的文档时，批量导出把失败归因到存储】选中的文档页文件被系统清掉（0 页）时照样进循环，最后报「已导出 0/N 份，其余存相册失败」，把用户引去查存储空间 → 先筛出有页的文档，全都没有页就提示「选中的文档没有可导出的页面」并退出多选，不进循环\n3. 【批量导出进度文案与真实份数不符】转圈写「正在导出 selected.size 份」，跳过私密文档后实际只导那么多，用户以为漏导 → 筛完立刻改成实际份数（有跳过时注明），进度与结果也统一按实际份数报\n4. 复核无问题：Docx 的 tmp→rename 与制表符转 w:tab、XML 控制字符清洗；Xlsx 千分位/科学计数法/百分号/加号/前导零/11 位以上整数一律保留文本、列宽与表头加粗、非法表名替换；Thumbs 磁盘缩略图 tmp→rename、stampOf 1 秒缓存与超 512 清表、prune 两轮且留最新、invalidate 只清单页；Ui.loading 拦截 isFinishing 并跟随 decorView 分离 dismiss、showIfAlive、shareFiles 单文件退化；ImageOps 长图两遍解码并即时回收、分段失败清已生成、keepExports 30 分钟内不动、PDF 逐页回收与失败整份失败、A4 版式唯一文件名\n5. 224 个单测全绿、lint 0 Error、正式签名打包 18,194,858 字节（versionCode 159 / 1.9.117）\n"
 }
