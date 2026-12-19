@@ -1,10 +1,6 @@
 {
-  "versionCode": 165,
-  "versionName": "1.9.123",
-  "downloadUrl": "https://my.feishu.cn/file/GwIjbC41eoBnE8xa5TXcxBRunEd",
-  "notes": "第三十七轮逐个通读 ScannerOverlayView、GridOverlayView、QuadCropView、TrashActivity 全文、MineActivity 全文 389 行、CropActivity 390-712（表格/证件/空白/重复页/添加一页全分支）、DocActivity 273-560 页菜单与单页导出分享、DocActivity 560-800 清晰度与水印导出、DocsActivity 760-985 批量导出、ToolActivity 100-300 处理链与 400-560 导出、ImageOps 560-700 滤镜与证件 A4、Gallery、DocStore 页操作，修 3 处
-1. 【未识别到文字时会把占位文案导出成文档】识别失败时程序把「（未识别到文字）」写回识别结果，用户点「分享文档 / 保存文件」就会导出一份正文只有这七个字的 docx，还当真发出去了 → 占位文案只显示在界面上，识别结果保持为空，导出时正常提示「还没有可导出的内容」
-2. 【单页分享的临时图从不清理】每次「分享这张」都会在 exports 里留一张整页 JPEG，分享几十次就堆几十兆，只有导出 PDF 那条路会按 20 份封顶 → 分享写盘后同样按 20 份裁剪
-3. 【在第一页点「移到最前」被报成页丢了】已经在目标位置时存储层直接返回 false，界面一律提示「这一页已经不在了」；用户以为页被删 → 先判位置是否已经到位，提示「已经是第一页 / 已经是最后一页 / 位置没有变化」
-4. 复核无问题：ScannerOverlayView 与 GridOverlayView 都按 fitCenter 画面区域算框、onDraw 复用 RectF/数组；QuadCropView 的凸性校验、极角归一、双指打断拖动、遮罩 DIFFERENCE 绘制；TrashActivity 的恢复/彻底删除/清空都按真实结果报数；MineActivity 的缓存统计排除诊断样本、诊断 zip 只留 3 份、更新弹窗三种分支；CropActivity 的证件正反面合成与失败回退；DocActivity 的页菜单 11 项、预览采样、分享文件名唯一；ImageOps 的 makeIdSheet 排版与水印平铺；Gallery 的 IS_PENDING 回滚与旧系统兜底
-5. 224 个单测全绿、lint 0 Error、正式签名打包 18,198,954 字节、classes.dex md5 4e5a7f10c2ec38bfeb19e461c2ba6c7e（versionCode 165 / 1.9.123）
+  "versionCode": 166,
+  "versionName": "1.9.124",
+  "downloadUrl": "https://my.feishu.cn/file/Gll4bfh0aoYzYYxBfVGcyMtKnSg",
+  "notes": "第三十八轮逐个通读 QuadDetector 640-1120（snapSides 尾部到 scoreQuad 全段）、UpdateChecker、App、Tables、TrashActivity、AnnotateActivity、SignatureActivity、SignatureView、HedEdge、PdfPrint 全文、DocsActivity 40-760、DocActivity 78-1331 主要段落、DocStore 378-700、ToolActivity 100-560、Gallery、ImageOps 264-365/723-1010/1119-1160，修 3 处\n1. 【文档列表的缩略图在页内容改动后不刷新】批注保存、旋转页、重扫一页之后，文档列表行的内容签名不含缩略图，签名没变就跳过重绘，行上一直挂着处理前的旧图（首页「最近」早就按页文件时间刷新了）→ 缩略图加修订号并纳入列表签名，内容真变了才整表重绑一次\n2. 【星标点下去不置顶，要点第二次才归位】星标是直接改字段、排序缓存在后台 save() 里才清，紧接着的刷新读到的是旧顺序 → 改完星标先在主线程清掉排序缓存，列表立刻按新顺序返回（行内星标、长按菜单星标、批量星标三处都改）\n3. 【选中的文档全是零页时被报成「都是私密文档」】批量导出 PDF 与批量导出长图只看「没有可导出的文档」就认定是私密，用户去查锁却发现没设过 → 先判断是否真的一份都没解锁，否则报「选中的文档没有可导出的页面」\n4. 复核无问题：DocStore 的恢复会按回收站记录还原星标与私密、零页恢复直接清记录；PdfPrint 的页面计数与子集打印；exportPdfWeChat 只认「这次真的导出成功」；SignatureView 的 CANCEL/单点/空笔迹分支；HedEdge 双检锁与复用缓冲；TrashActivity 恢复/彻底删除/清空都按真实结果报数\n5. 224 个单测全绿、lint 0 Error、正式签名打包 18,198,954 字节、classes.dex md5 d26537b3ebb7f075b29ada5f19912450（versionCode 166 / 1.9.124）"
+}
