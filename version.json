@@ -1,6 +1,10 @@
 {
-  "versionCode": 163,
-  "versionName": "1.9.121",
-  "downloadUrl": "https://my.feishu.cn/file/N81Dbnm8zoKl3FxwBt4cVXbTnNd",
-  "notes": "第三十五轮逐个通读 Xlsx 全 193 行、Docx 全 107 行、sanitizeXml、Ui 全 189 行、Watermark、PageRange、Dates、FileRotation、SearchQuery、Gallery 全文、Csv、ToolActivity 分享与导出全段（400-560）、DocsActivity 批量导出与合并全段（596-960）、CropActivity 滤镜行与高亮、DocActivity 页码范围/清晰度/水印导出，修 4 处\n1. 【合并 PDF / 合并长图的页序和界面对不上】列表切成「按名称」或「按页数」后，exportableDocs() 仍按内存里的默认顺序（时间倒序、星标置顶）取文档：用户把列表排成 A→B→C，合并出来却是 C→B→A，提示里写着「按列表顺序」实际相反 → 按当前 sortMode 重新排（byName / byPages），与原顺序一致\n2. 【每份拆成多张长图时报「N 份」和相册实际张数不符】批量导出长图时一份文档超长会自动分成 2~3 张，成功提示只数文档份数，用户去相册数张数对不上 → 新增张数统计，成功时报「已导出 X 张长图（Y 份文档）」，部分失败时也带张数\n3. 【私密文档在列表里看不到时间】副标题只写「N 页 · 🔒 私密」，两本同名私密文档完全分不出哪本更新，只能挨个解锁进去看 → 补上时间「N 页 · 🔒 私密 · yyyy-MM-dd HH:mm」\n4. 【底部「去阴影」的高亮和滤镜条打架】底部按钮在文档模式是「去阴影」、证件模式是「增强」，但高亮把 F_SHADOW 与 F_ENHANCE 算成同一颗：文档模式选「增强」滤镜，底部却亮着「去阴影」；证件模式选「去阴影」滤镜，底部「增强」又亮着 → 按模式分别对应，对不上就不亮\n5. 复核无问题：Xlsx 的最小 OOXML 结构、数值判定（千分位/前导零/11 位以上整数/科学计数法/百分比/加号号码全部保留文本）、列宽按内容估算、表头空单元格也带加粗样式；Docx 的 tab 转 w:tab、C0 控制字符清洗、tmp→rename；Ui 的 loading 跟随 decorView 分离自动 dismiss、showIfAlive 防 BadToken；Watermark 的 OOM 退回原图与旋转平铺覆盖；PageRange 的全角数字/减号/逗号归一与「5-」「-3」补全；Dates 的 Calendar 串行化与跨年不带「昨天」；FileRotation 的快照删除；SearchQuery 的引号短语与代理对截断；Gallery 的 IS_PENDING 回滚与唯一命名\n6. 224 个单测全绿、lint 0 Error、正式签名打包 18,198,954 字节、classes.dex md5 8e03cd70b3e5f5dcc3b67d13504ff58f（versionCode 163 / 1.9.121）\n"
-}
+  "versionCode": 164,
+  "versionName": "1.9.122",
+  "downloadUrl": "https://my.feishu.cn/file/Eh1CbnRMNoCdwLxjDB9cpDHDnvb",
+  "notes": "第三十六轮逐个通读 OcrActivity 全文 510 行、MainActivity 全文 230 行、ToolActivity 拍照与处理全链、DocsActivity 批量与多选全段、DocActivity 导出与拆分全段、CropActivity 预览与保存、ImageOps 滤镜与导出、Xlsx/Docx/Ui/Watermark/PageRange/Dates/SearchQuery/Gallery/Thumbs 全文，修 3 处
+1. 【拆分私密文档会造出一份不加锁的副本】在私密文档里用「从第 N 页起拆分」，新文档以前只是普通文档：验证一次后拆出来的那份带着同样的页图，却谁都能直接打开，锁等于白设 → 建新文档时一并继承 doc.secret，私密页不会再外泄
+2. 【操作小贴士第 1 条和相机提示打架】贴士写「拍照时尽量让文档占满取景框」，相机在「画面被内容铺满、四条边在画外」时却提示「要拍全四边就把手机拿远一点」：用户按贴士把纸顶出框外，反而拍不全 → 改为「让文档占满取景框，但四条边都要落在框内（边被挤到画外就把手机拿远一点）」
+3. 【搜索态的计数栏丢掉筛选和排序信息】开着「仅星标」再搜索时，计数栏只显示「3 / 12 份 ▾」，分母比文档总数小，用户以为列表漏了几份；也看不到当前是按名称还是按页数排 → 搜索态同样补出「· 仅星标 / · 仅私密 · 按名称」等后缀
+4. 复核无问题：OcrActivity 的识别/复制/字数统计与私密遮罩；MainActivity 的最近文档指纹与锁占位；ToolActivity 的 processSeq 代数、位图回收与三种导出；DocsActivity 的防抖搜索、rowsSig 与选择集复原；DocActivity 的页码范围/清晰度/水印/长图/微信体积提示；CropActivity 的 previewToken 与写盘 tmp→rename；ImageOps 的降档解码与 OOM 退回；Thumbs 的 LruCache 预算与磁盘两轮清理
+5. 224 个单测全绿、lint 0 Error、正式签名打包 18,198,954 字节、classes.dex md5 91c94aabdad13fd85ba0699dd61b1c6f（versionCode 164 / 1.9.122）
