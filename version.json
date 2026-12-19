@@ -1,10 +1,10 @@
 {
-  "versionCode": 164,
-  "versionName": "1.9.122",
-  "downloadUrl": "https://my.feishu.cn/file/Eh1CbnRMNoCdwLxjDB9cpDHDnvb",
-  "notes": "第三十六轮逐个通读 OcrActivity 全文 510 行、MainActivity 全文 230 行、ToolActivity 拍照与处理全链、DocsActivity 批量与多选全段、DocActivity 导出与拆分全段、CropActivity 预览与保存、ImageOps 滤镜与导出、Xlsx/Docx/Ui/Watermark/PageRange/Dates/SearchQuery/Gallery/Thumbs 全文，修 3 处
-1. 【拆分私密文档会造出一份不加锁的副本】在私密文档里用「从第 N 页起拆分」，新文档以前只是普通文档：验证一次后拆出来的那份带着同样的页图，却谁都能直接打开，锁等于白设 → 建新文档时一并继承 doc.secret，私密页不会再外泄
-2. 【操作小贴士第 1 条和相机提示打架】贴士写「拍照时尽量让文档占满取景框」，相机在「画面被内容铺满、四条边在画外」时却提示「要拍全四边就把手机拿远一点」：用户按贴士把纸顶出框外，反而拍不全 → 改为「让文档占满取景框，但四条边都要落在框内（边被挤到画外就把手机拿远一点）」
-3. 【搜索态的计数栏丢掉筛选和排序信息】开着「仅星标」再搜索时，计数栏只显示「3 / 12 份 ▾」，分母比文档总数小，用户以为列表漏了几份；也看不到当前是按名称还是按页数排 → 搜索态同样补出「· 仅星标 / · 仅私密 · 按名称」等后缀
-4. 复核无问题：OcrActivity 的识别/复制/字数统计与私密遮罩；MainActivity 的最近文档指纹与锁占位；ToolActivity 的 processSeq 代数、位图回收与三种导出；DocsActivity 的防抖搜索、rowsSig 与选择集复原；DocActivity 的页码范围/清晰度/水印/长图/微信体积提示；CropActivity 的 previewToken 与写盘 tmp→rename；ImageOps 的降档解码与 OOM 退回；Thumbs 的 LruCache 预算与磁盘两轮清理
-5. 224 个单测全绿、lint 0 Error、正式签名打包 18,198,954 字节、classes.dex md5 91c94aabdad13fd85ba0699dd61b1c6f（versionCode 164 / 1.9.122）
+  "versionCode": 165,
+  "versionName": "1.9.123",
+  "downloadUrl": "https://my.feishu.cn/file/GwIjbC41eoBnE8xa5TXcxBRunEd",
+  "notes": "第三十七轮逐个通读 ScannerOverlayView、GridOverlayView、QuadCropView、TrashActivity 全文、MineActivity 全文 389 行、CropActivity 390-712（表格/证件/空白/重复页/添加一页全分支）、DocActivity 273-560 页菜单与单页导出分享、DocActivity 560-800 清晰度与水印导出、DocsActivity 760-985 批量导出、ToolActivity 100-300 处理链与 400-560 导出、ImageOps 560-700 滤镜与证件 A4、Gallery、DocStore 页操作，修 3 处
+1. 【未识别到文字时会把占位文案导出成文档】识别失败时程序把「（未识别到文字）」写回识别结果，用户点「分享文档 / 保存文件」就会导出一份正文只有这七个字的 docx，还当真发出去了 → 占位文案只显示在界面上，识别结果保持为空，导出时正常提示「还没有可导出的内容」
+2. 【单页分享的临时图从不清理】每次「分享这张」都会在 exports 里留一张整页 JPEG，分享几十次就堆几十兆，只有导出 PDF 那条路会按 20 份封顶 → 分享写盘后同样按 20 份裁剪
+3. 【在第一页点「移到最前」被报成页丢了】已经在目标位置时存储层直接返回 false，界面一律提示「这一页已经不在了」；用户以为页被删 → 先判位置是否已经到位，提示「已经是第一页 / 已经是最后一页 / 位置没有变化」
+4. 复核无问题：ScannerOverlayView 与 GridOverlayView 都按 fitCenter 画面区域算框、onDraw 复用 RectF/数组；QuadCropView 的凸性校验、极角归一、双指打断拖动、遮罩 DIFFERENCE 绘制；TrashActivity 的恢复/彻底删除/清空都按真实结果报数；MineActivity 的缓存统计排除诊断样本、诊断 zip 只留 3 份、更新弹窗三种分支；CropActivity 的证件正反面合成与失败回退；DocActivity 的页菜单 11 项、预览采样、分享文件名唯一；ImageOps 的 makeIdSheet 排版与水印平铺；Gallery 的 IS_PENDING 回滚与旧系统兜底
+5. 224 个单测全绿、lint 0 Error、正式签名打包 18,198,954 字节、classes.dex md5 4e5a7f10c2ec38bfeb19e461c2ba6c7e（versionCode 165 / 1.9.123）
