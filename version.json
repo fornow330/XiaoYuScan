@@ -1,11 +1,11 @@
 {
-  "versionCode": 170,
-  "versionName": "1.9.128",
-  "downloadUrl": "https://my.feishu.cn/file/QBXtbnWJZoFMdnxKVDecuTbOn6f",
-  "notes": "第四十二轮逐个通读 DocStore（load/recoverFromDirs/save/list/uniqueName/create/pageFile/loadPage/replacePage/dropPagesFrom/removePage/movePage/delete/moveIntoTrash、回收站全套、totalBytes）、DocsActivity（排序筛选、多选批量合并/星标/删除/三种导出、空态与计数）、DocActivity（页列表刷新、11 项页菜单、插页/复制/旋转/移页、PDF 三档清晰度与水印、A4/微信版、拆分、OCR、打印、私密上锁）、QuadCropView 全文、GridOverlayView、ScannerOverlayView、CameraActivity（取帧/检测/拍摄/批量导入）、AnnotateActivity（批注保存坐标映射）、SignatureActivity、TrashActivity、MineActivity（关于页/统计/诊断包/更新）、App、Tables、Thumbs、ToolActivity、CropActivity 与布局文案抽查，修 2 处 + 1 处文案
-1. 【0 字节残页被当成真页挂回列表】读索引时不校验页文件大小：写盘中途失败（编码失败/磁盘满）留下的空壳 .jpg，重启后仍挂在索引里，用户点开是一张打不开的空白页，导出 PDF 时整份作废 → load 时用一次 listFiles 同时拿名称与大小，只认 length>0 的页（没有退回逐页 File.length 的额外 stat）
-2. 【按目录重建索引时同样把空壳页挂回去】recoverFromDirs 只按后缀收 .jpg，0 字节占位也进列表 → 同样过滤 length>0，坏索引重建后不会再出现打不开的空白页
-3. 【「我的」页顶着“本地用户”，像个已登录账号】这行从未被代码改过，容易让人以为登录了某个账号，而 App 完全本地、无账号体系 → 改成“本地模式”
-4. 复核无问题：DocStore 的 signature 含页序串与正文 hash、save 字节校验 + .bak 先移后删、uniqueName 上限 8 次、delete 先落索引再锁外搬目录、restore 零页清记录、removePage 先落盘再删文件、movePage 同位置直接 false；DocsActivity 的搜索 150ms 防抖与代数校验、applyRows 签名（含 Thumbs.rev 与多选）、batchMerge 点选序与私密剔除、batchExportImages 按 savedParts 报数；DocActivity 的 pageSig 含 mtime、bindingAdapterPosition 取页号、onStop 重新上锁、exportPending 续跑、keepExports 限额；QuadCropView 的 setQuad 先校验凸序、getQuad 退回整幅、第二指按下复位；CameraActivity 的静止隔帧跳过、帧签名 12×12、hitStreak 三类提示、importBatch 失败删空文档且不误报页数；AnnotateActivity 保存按原文件重解码 2400 且 drawingPage 必复位；Thumbs 的 jobOf 取消与 tag 校验；App 的 7 天临时清理与 3 份崩溃日志
-5. 224 个单测全绿、lint 0 Error、正式签名打包 18,198,954 字节、classes.dex md5 6093b63b2826484bfb081bb3695c8976（versionCode 170 / 1.9.128）"
+  "versionCode": 171,
+  "versionName": "1.9.129",
+  "downloadUrl": "https://my.feishu.cn/file/He5SbhTG7o1u77xxYi9c7pFtnAc",
+  "notes": "第四十三轮逐个通读 PdfPrint 全文（页数流式统计、按范围打印、onLayout 变更判断、临时 PDF 清理）、OcrActivity 全文（旋转恢复与私密正文走缓存文件、选区行视图复用与全选、导出 TXT/Word 查重、锁屏重验）、ToolActivity 全文（表格/文字/擦除/修复/证件照/压缩六路、连点换图的协程代数、保存与分享的字节/位图两条路径）、CropActivity 全文（buildFull、保存六分支、空白页与重复页弹框、正反面合成、连续拍摄）、MainActivity 全文（最近文档签名、工具格、存储权限）、SignatureActivity/SignatureView、Gallery 全文（MediaStore 待发布记录、旧系统公共目录与私有兜底）、DocSort、DocActivity 导出与批量导出、DocsActivity 批量合并，修 3 处
+1. 【识别页「隐藏图片」按钮与实际状态对不上】预览图是在后台解码的（相册选图那条路径要几百毫秒），这期间用户点一下「隐藏图片」，显示区变成空的、按钮写着「隐藏图片 ∧」；图解码到位后只 setImageBitmap 不改可见性，于是按钮嘴上说「点一下能隐藏」，其实图本来就是藏着的，再点一下反而先把它显示出来 → 解码成功后把可见性拉回可见、按钮文案复位成「隐藏图片 ∧」
+2. 【证件反面合成读不到正面时，反面会把正面顶掉】合成前要 loadPage 读正面，磁盘满/页文件被系统清掉时 front 为 null，listOfNotNull(front, result) 只拿到反面，照样 replacePage 第 0 页并报「已保存」——用户回到文档看到的是反面，正面直接没了 → front 为 null 时按失败收场并明说「没有覆盖正面」，不再替换第 0 页
+3. 【合并 PDF 失败时在缓存里留下半份打不开的文件】批量合并只有成功分支调 keepExports 清理，导出中途失败时 out 是半截 PDF，既打不开又不会被限额清掉，越积越多 → 失败分支先删掉这份残件，再清理目录
+4. 复核无问题：PdfPrint 的 8KB 块 + carry 绝对偏移判重（跨块页对象不再漏数）、cap 到上限老实报「页数未知」、pageIndices 去重保留用户所选顺序、临时 PDF 用完即删；OcrActivity 私密正文不进 Bundle 改走 cache 会话文件、选区行视图复用、导出名带秒级时间戳 + 查重、onStop 清 verified；ToolActivity 的 processSeq 代数校验与旧协程回收、压缩走真实字节写盘、save/share 对已回收位图兜底、档位落 SharedPreferences；CropActivity 的 saving 挡连点、空白页/重复页弹框取消都复位 saving 并回收位图、saveDocPage 失败删空文档且不建 0 页记录；MainActivity 的最近文档签名含首页 mtime 与页数、私密只放锁形占位、格子缩略图任务先取消；SignatureView 的 export 失败抛出而非给 1×1 占位、笔迹裁剪带 NaN 兜底；Gallery 的 IS_PENDING 置 0 失败即删记录、saveAsDocument 失败清 pending 条目、旧系统公共目录 0 字节校验与私有兜底
+5. 224 个单测全绿、lint 0 Error、正式签名打包 18,198,954 字节、classes.dex md5 fa5de1be25507bfa12d490a4c7b47b74（versionCode 171 / 1.9.129）"
 }
