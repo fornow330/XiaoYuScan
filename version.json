@@ -1,11 +1,11 @@
 {
-  "versionCode": 169,
-  "versionName": "1.9.127",
-  "downloadUrl": "https://my.feishu.cn/file/QZanbP9uDoWZMvxbfstc3XJNn1f",
-  "notes": "第四十一轮逐个通读 DocStore（索引指纹/落盘/bak 兜底、页文件路径与写入、recoverFromDirs、回收站 restore/deleteForever/emptyTrash/totalBytes）、DocsActivity（排序筛选菜单、多选与批量导出、空态与计数栏）、DocActivity（页列表刷新、页菜单、插页/复制/旋转/移页、PDF 三档清晰度与水印导出、A4/微信版、拆分、OCR 入口）、MineActivity（占用统计、检查更新与忽略版本）、App 启动清理、Thumbs 绑定与磁盘缓存、ToolActivity 证件裁切与压缩、CropActivity 保存与失败回滚，修 3 处
-1. 【删掉的文档又“长”出空目录】pageFile 取路径时顺手 dirOf→mkdirs：文档删掉、目录已搬进回收站后，列表里残留的缩略图/预览只要再取一次路径，就把 root/<id>/ 空目录重建出来。这种目录索引里没有、回收站里也没有，用户看不到也删不掉，create() 还得专门避开它的 id，只能靠重装清掉 → pageFile 改成纯取路径，建目录只由真正要写页的 create/uniquePageName 负责
-2. 【「已使用」和「N 份文档」对不上】totalBytes 把回收站里的页图也算进去了，界面只写「已使用 X · N 份文档」，用户拿两份数字互相对照差着几十项（回收站里那 40 项），以为统计坏了 → 改成「已使用 X（含回收站）· N 份文档」
-3. 【导出 PDF 期间把屏幕点亮，而不是让用户自己去设】页多时逐页解码要几十秒，提示只写「建议保持屏幕常亮」，可熄屏会让进程降优先级、导出直接慢一倍 → 生成开始时挂 FLAG_KEEP_SCREEN_ON，成功/失败都在收尾时摘掉，不让屏幕一直亮着
-4. 复核无问题：DocStore 的 signature 含页序串与正文 hash、save 的字节校验与 .bak 先移后删、recoverFromDirs 改名 index.bad 后按目录重建、restore 的 id 占用重取与页序按记录、appendTrash 超额删不掉就保留记录、emptyTrash 按真实删除数；DocsActivity 的搜索防抖与代数校验、applyRows 签名（含 Thumbs.rev 与多选状态）、批量合并点选序与私密剔除、三处批量导出空态文案；DocActivity 的 pageSig 含 mtime、bindingAdapterPosition 取页号、onStop 重新上锁、keepExports 限额；Thumbs 的 jobOf 取消与 tag 校验、磁盘缓存 mtime 指纹；ToolActivity 证件 25:35 裁切与缩放失败不回收；CropActivity 首屏失败删空文档、id 反面弹框取消兜底
-5. 224 个单测全绿、lint 0 Error、正式签名打包 18,198,954 字节、classes.dex md5 4b8b611e2961f8e19222309dafa521b9（versionCode 169 / 1.9.127）"
+  "versionCode": 170,
+  "versionName": "1.9.128",
+  "downloadUrl": "https://my.feishu.cn/file/QBXtbnWJZoFMdnxKVDecuTbOn6f",
+  "notes": "第四十二轮逐个通读 DocStore（load/recoverFromDirs/save/list/uniqueName/create/pageFile/loadPage/replacePage/dropPagesFrom/removePage/movePage/delete/moveIntoTrash、回收站全套、totalBytes）、DocsActivity（排序筛选、多选批量合并/星标/删除/三种导出、空态与计数）、DocActivity（页列表刷新、11 项页菜单、插页/复制/旋转/移页、PDF 三档清晰度与水印、A4/微信版、拆分、OCR、打印、私密上锁）、QuadCropView 全文、GridOverlayView、ScannerOverlayView、CameraActivity（取帧/检测/拍摄/批量导入）、AnnotateActivity（批注保存坐标映射）、SignatureActivity、TrashActivity、MineActivity（关于页/统计/诊断包/更新）、App、Tables、Thumbs、ToolActivity、CropActivity 与布局文案抽查，修 2 处 + 1 处文案
+1. 【0 字节残页被当成真页挂回列表】读索引时不校验页文件大小：写盘中途失败（编码失败/磁盘满）留下的空壳 .jpg，重启后仍挂在索引里，用户点开是一张打不开的空白页，导出 PDF 时整份作废 → load 时用一次 listFiles 同时拿名称与大小，只认 length>0 的页（没有退回逐页 File.length 的额外 stat）
+2. 【按目录重建索引时同样把空壳页挂回去】recoverFromDirs 只按后缀收 .jpg，0 字节占位也进列表 → 同样过滤 length>0，坏索引重建后不会再出现打不开的空白页
+3. 【「我的」页顶着“本地用户”，像个已登录账号】这行从未被代码改过，容易让人以为登录了某个账号，而 App 完全本地、无账号体系 → 改成“本地模式”
+4. 复核无问题：DocStore 的 signature 含页序串与正文 hash、save 字节校验 + .bak 先移后删、uniqueName 上限 8 次、delete 先落索引再锁外搬目录、restore 零页清记录、removePage 先落盘再删文件、movePage 同位置直接 false；DocsActivity 的搜索 150ms 防抖与代数校验、applyRows 签名（含 Thumbs.rev 与多选）、batchMerge 点选序与私密剔除、batchExportImages 按 savedParts 报数；DocActivity 的 pageSig 含 mtime、bindingAdapterPosition 取页号、onStop 重新上锁、exportPending 续跑、keepExports 限额；QuadCropView 的 setQuad 先校验凸序、getQuad 退回整幅、第二指按下复位；CameraActivity 的静止隔帧跳过、帧签名 12×12、hitStreak 三类提示、importBatch 失败删空文档且不误报页数；AnnotateActivity 保存按原文件重解码 2400 且 drawingPage 必复位；Thumbs 的 jobOf 取消与 tag 校验；App 的 7 天临时清理与 3 份崩溃日志
+5. 224 个单测全绿、lint 0 Error、正式签名打包 18,198,954 字节、classes.dex md5 6093b63b2826484bfb081bb3695c8976（versionCode 170 / 1.9.128）"
 }
