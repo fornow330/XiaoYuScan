@@ -1,11 +1,11 @@
 {
-  "versionCode": 171,
-  "versionName": "1.9.129",
-  "downloadUrl": "https://my.feishu.cn/file/He5SbhTG7o1u77xxYi9c7pFtnAc",
-  "notes": "第四十三轮逐个通读 PdfPrint 全文（页数流式统计、按范围打印、onLayout 变更判断、临时 PDF 清理）、OcrActivity 全文（旋转恢复与私密正文走缓存文件、选区行视图复用与全选、导出 TXT/Word 查重、锁屏重验）、ToolActivity 全文（表格/文字/擦除/修复/证件照/压缩六路、连点换图的协程代数、保存与分享的字节/位图两条路径）、CropActivity 全文（buildFull、保存六分支、空白页与重复页弹框、正反面合成、连续拍摄）、MainActivity 全文（最近文档签名、工具格、存储权限）、SignatureActivity/SignatureView、Gallery 全文（MediaStore 待发布记录、旧系统公共目录与私有兜底）、DocSort、DocActivity 导出与批量导出、DocsActivity 批量合并，修 3 处
-1. 【识别页「隐藏图片」按钮与实际状态对不上】预览图是在后台解码的（相册选图那条路径要几百毫秒），这期间用户点一下「隐藏图片」，显示区变成空的、按钮写着「隐藏图片 ∧」；图解码到位后只 setImageBitmap 不改可见性，于是按钮嘴上说「点一下能隐藏」，其实图本来就是藏着的，再点一下反而先把它显示出来 → 解码成功后把可见性拉回可见、按钮文案复位成「隐藏图片 ∧」
-2. 【证件反面合成读不到正面时，反面会把正面顶掉】合成前要 loadPage 读正面，磁盘满/页文件被系统清掉时 front 为 null，listOfNotNull(front, result) 只拿到反面，照样 replacePage 第 0 页并报「已保存」——用户回到文档看到的是反面，正面直接没了 → front 为 null 时按失败收场并明说「没有覆盖正面」，不再替换第 0 页
-3. 【合并 PDF 失败时在缓存里留下半份打不开的文件】批量合并只有成功分支调 keepExports 清理，导出中途失败时 out 是半截 PDF，既打不开又不会被限额清掉，越积越多 → 失败分支先删掉这份残件，再清理目录
-4. 复核无问题：PdfPrint 的 8KB 块 + carry 绝对偏移判重（跨块页对象不再漏数）、cap 到上限老实报「页数未知」、pageIndices 去重保留用户所选顺序、临时 PDF 用完即删；OcrActivity 私密正文不进 Bundle 改走 cache 会话文件、选区行视图复用、导出名带秒级时间戳 + 查重、onStop 清 verified；ToolActivity 的 processSeq 代数校验与旧协程回收、压缩走真实字节写盘、save/share 对已回收位图兜底、档位落 SharedPreferences；CropActivity 的 saving 挡连点、空白页/重复页弹框取消都复位 saving 并回收位图、saveDocPage 失败删空文档且不建 0 页记录；MainActivity 的最近文档签名含首页 mtime 与页数、私密只放锁形占位、格子缩略图任务先取消；SignatureView 的 export 失败抛出而非给 1×1 占位、笔迹裁剪带 NaN 兜底；Gallery 的 IS_PENDING 置 0 失败即删记录、saveAsDocument 失败清 pending 条目、旧系统公共目录 0 字节校验与私有兜底
-5. 224 个单测全绿、lint 0 Error、正式签名打包 18,198,954 字节、classes.dex md5 fa5de1be25507bfa12d490a4c7b47b74（versionCode 171 / 1.9.129）"
+  "versionCode": 172,
+  "versionName": "1.9.130",
+  "downloadUrl": "https://my.feishu.cn/file/F2eEbrQG9ogxeqx4iBNcaqAbnQb",
+  "notes": "第四十四轮逐个通读 ImageOps 的 warp 主体与滤镜链路（applyLut / unsharp / removeShadow / adaptiveThreshold / boxMean 逐行滑窗 / removeMoire / eraseHandwriting / makeIdSheet / sharpness / fitQuadAspect / exportPdfWeChat）、Ocr 全文（中文与 Latin 双模型、180° 补识、段落续行合并、表格框交给 Tables）、DocStore 未读段（create / dirOf / pageFile / uniquePageName 原子占位 / writePage / addPage / insertPage / appendFrom / loadPage）、Thumbs 全文（磁盘缓存淘汰与在途去重）、PageRange 与 FileRotation 全文、CropActivity 滤镜条与页码指示、各页布局文案，修 3 处
+1. 【证件模式滤镜条能把身份证洗成灰白】底部那颗按钮早就为「证件不能套去阴影」改成了「增强」，但走到「编辑」后的滤镜条仍是全量 10 项：用户点「去阴影/黑白/去底色/展平/去白边」，身份证浅底与国徽会被局部背景归一化/二值化搓成灰白 → 证件模式只保留原图/增强/增亮/灰度/去屏纹，并兼一层兜底（旋转恢复或旧版 lastFilter 指到禁用项时退回原图）
+2. 【证件页页码指示写「第 2 页」是假的】拍第二面时指示按「已有页数 + 1」算出第 2 页，可这一面会与第一面合成同一张 A4，最终文档只有 1 页 → 证件模式固定写「第 1 页（正反面合成）」
+3. 【合并文档时可能挂进一张 0 字节的空页】appendFrom 只看 copyTo 是否报成功，源页是空壳或复制写到一半时目标是 0 字节，挂进索引就是打不开的空白页（导出 PDF 整份失败）→ 复制后校验目标长度，0 字节则删掉并返回失败，让合并/拆分如实报「缺页」
+4. 复核无问题：ImageOps 的 warp 包围盒退化成空时返回白底而非交回 src、包围盒裁剪图绘完即回收、inPlace 写回只在可变 ARGB_8888 上做、F_BLEACH/F_FLAT/F_TRIM 走独立链且中间图即时回收、boxMean 用逐行滑窗替代积分图（内存只跟宽度有关且均值与积分图一致）、removeShadow 按通道统一增益保留印章颜色、removeMoire 只改彩色像素色度、unsharp 先出灰度字节表、eraseHandwriting 分配失败退回原图、makeIdSheet 版心与页脚不重叠、sharpness 只按内部像素平均；Ocr 的取消时不回收位图（ML Kit 原生任务仍在读）、Capsule 式 released 布尔只回收一次、已取消 continuation 不再 resume、识别结果少字数才补识 180°；DocStore 的 uniquePageName 用 createNewFile 原子占位 + 8 次上限、writePage tmp 名带纳秒与线程号且失败删 0 字节占位、addPage 编码在写锁外、insertPage index 夹紧、dirOf 才建目录；Thumbs 的在途门闩只清自己那条、超过 3 秒自行解码、缓存键带 mtime、prune 先按十分钟前的旧文件清再才动新鲜文件
+5. 224 个单测全绿、lint 0 Error、正式签名打包 18,198,954 字节、classes.dex md5 3673b37dda0ae10e3ce3b13558d62572（versionCode 172 / 1.9.130）"
 }
