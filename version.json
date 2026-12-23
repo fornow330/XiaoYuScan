@@ -1,8 +1,8 @@
 {
-  "versionCode": 196,
-  "versionName": "1.9.154",
-  "downloadUrl": "https://my.feishu.cn/file/BbBrbGNQNo4cFUxiTFJcVpxY6he",
+  "versionCode": 197,
+  "versionName": "1.9.155",
+  "downloadUrl": "https://my.feishu.cn/file/UrqObhUEMo0J3Xxq2mBcz9On6Gc",
   "size": 18207146,
   "date": "2026-12-23",
-  "notes": "1. 裁剪页落盘（writeJpeg）：页图写入后按字节核对，半截 JPEG 不再当成功写进文档，避免打开糊图、导出 PDF 整份失败\n2. 导出 PDF 到下载（Android 7~9 回退路径）：复制后核对字节，残缺 PDF 删掉并报保存失败，不再提示「已保存到下载」\n3. 诊断包打包：zip 落盘核对字节，半截包删掉并如实提示「打包失败」，不再弹「已打包 0 KB」让用户去分享一个打不开的文件\n4. 本轮逐行通读 UpdateChecker（127 行全文，含并发查版本与 512KB 上限）、Csv/FileRotation/PageRange/DocSort/Dates 全文、OcrActivity 1~523 全文（选区、导出、私密验证与旋转恢复）、AnnotateActivity 350 行全文（批注落盘、翻页、私密遮罩）、QuadCropView 296 行全文（角点拖动、凸性校验、坐标换算）、LineQuads 215 行全文、Watermark/PdfPrint（页数流式统计）；逐条比对用户可见文案/数字与真实行为。本项目是扫描工具，无关卡/玩法逻辑，未发现玩法异常。\n5. 复核无问题：UpdateChecker 七条线路并发取最大 versionCode 并持锁遍历、响应限 512KB 且先攒字节再整体解码；OcrActivity 的 edited/editedFile 双恢复标记（正文删空也能接回）、私密正文不进 Bundle、exportFile 三条路径均有字节核对；AnnotateActivity 的 drawingPage 闸门与 try/finally 复位、replacePage 返回值检查；QuadCropView 的 getQuad 退化回整幅、拖动自交回退上一位置。\n6. 224 个单测全绿（0 失败 0 错误）、lint 0 Error、正式签名打包 18,207,146 字节、classes.dex md5 921d4436f90217332c0c430b5c5df97b（versionCode 196 / 1.9.154）。"
+  "notes": "1. 识别页补识（转 180° 那一次）在协程被取消时不再回收临时位图：取消后 ML Kit 原生任务仍在读它，提前 recycle 会在 native 层读到已释放内存，表现为花屏或直接闪退\n2. 长图导出：落盘后按字节核对，半截长图删掉并按失败提示，不再报「长图已生成 N 张」却发出去一张缺后半段的图\n3. 首页「最近扫描」的刷新签名补上「每份文档第一页文件是否还在」：系统清缓存后消失的那份缩略图会正确处理掉，不再一直挂在首页\n4. 本轮逐行通读 Ocr（222 行全文）、Docx/Xlsx 导出与 sheetName/numeric 规则、MainActivity（235 行全文）、SignatureView（168 行全文）、PdfPrint/Watermark、CameraActivity 620~1014（丢检计数、样本快照、拍照、相册批量导入、onDestroy）、DocsActivity 1~120 与 batchMerge；逐条比对用户可见文案与真实行为。本项目是扫描工具，无关卡/玩法逻辑，未发现玩法异常。\n5. 复核无问题：Docx/Xlsx 落盘均按字节核对且异常时连目标一起清；SignatureView 的 commit/restoreStrokes/export 退化路径与 1×1 占位问题已修；CameraActivity 的 importBatch 按真实成功页数报数、ok==0 时彻底删空文档；DocsActivity.batchMerge 跳过私密文档并按点选顺序拼接、缺页单独说明。\n6. 224 个单测全绿（0 失败 0 错误）、lint 0 Error、正式签名打包 18,207,146 字节、classes.dex md5 83ad951bab328dc6f81120935f2a9d03（versionCode 197 / 1.9.155）。"
 }
