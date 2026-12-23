@@ -1,8 +1,8 @@
 {
-  "versionCode": 197,
-  "versionName": "1.9.155",
-  "downloadUrl": "https://my.feishu.cn/file/UrqObhUEMo0J3Xxq2mBcz9On6Gc",
+  "versionCode": 198,
+  "versionName": "1.9.156",
+  "downloadUrl": "https://my.feishu.cn/file/G744beb8AoLq9mxjQetchB9k6Xd",
   "size": 18207146,
   "date": "2026-12-23",
-  "notes": "1. 识别页补识（转 180° 那一次）在协程被取消时不再回收临时位图：取消后 ML Kit 原生任务仍在读它，提前 recycle 会在 native 层读到已释放内存，表现为花屏或直接闪退\n2. 长图导出：落盘后按字节核对，半截长图删掉并按失败提示，不再报「长图已生成 N 张」却发出去一张缺后半段的图\n3. 首页「最近扫描」的刷新签名补上「每份文档第一页文件是否还在」：系统清缓存后消失的那份缩略图会正确处理掉，不再一直挂在首页\n4. 本轮逐行通读 Ocr（222 行全文）、Docx/Xlsx 导出与 sheetName/numeric 规则、MainActivity（235 行全文）、SignatureView（168 行全文）、PdfPrint/Watermark、CameraActivity 620~1014（丢检计数、样本快照、拍照、相册批量导入、onDestroy）、DocsActivity 1~120 与 batchMerge；逐条比对用户可见文案与真实行为。本项目是扫描工具，无关卡/玩法逻辑，未发现玩法异常。\n5. 复核无问题：Docx/Xlsx 落盘均按字节核对且异常时连目标一起清；SignatureView 的 commit/restoreStrokes/export 退化路径与 1×1 占位问题已修；CameraActivity 的 importBatch 按真实成功页数报数、ok==0 时彻底删空文档；DocsActivity.batchMerge 跳过私密文档并按点选顺序拼接、缺页单独说明。\n6. 224 个单测全绿（0 失败 0 错误）、lint 0 Error、正式签名打包 18,207,146 字节、classes.dex md5 83ad951bab328dc6f81120935f2a9d03（versionCode 197 / 1.9.155）。"
+  "notes": "1. 页图落盘（新增页/插页）在改名或复制后按字节核对：满盘、存储异常时 copyTo「报成功只写一半」，半截 JPEG 会被当成正常页挂进索引，打开是糊图、导出 PDF 整份失败，且已写进 index.json 重扫也救不回来；核对不符直接删文件并按失败抛出\n2. 页码替换（批注/旋转覆盖原页）同样按字节核对，且 tmp 在核对通过前不删：不符时用 tmp 再补写两次，仍不符才失败返回，避免把好页换成半截坏页\n3. 设置页「崩溃日志」标签以前按 file.exists() 判断，而 file 就是刚取到的非空文件，于是恒显示「有」；改为「文件存在且读到内容非空」才显示「有」，与弹窗内容一致\n4. 本轮逐行通读 DocStore（849 行全文：索引落盘指纹/回收站/页写入与替换/裁页/容量统计）、SearchQuery（110 行全文）、CropActivity 1~120、CameraActivity 800~865 连拍择优、DocsActivity 300~540（分组行、星标菜单、改名、删除、绑定副标题）、MineActivity 崩溃日志段；逐条比对用户可见文案与真实行为。本项目是扫描工具，无关卡/玩法逻辑，未发现玩法异常。\n5. 复核无问题：索引 save() 的临时件+改名+.bak 回退与指纹跳过、readTrash 跳过目录已缺失和 0 页记录、delete 先摘索引再搬回收站并按「文件是否真没了」返回、uniqueName/uniquePageName 的并发占位、SearchQuery 引号与代理对处理、连拍择优删掉非最优帧。\n6. 224 个单测全绿（0 失败 0 错误）、lint 0 Error、正式签名打包 18,207,146 字节、classes.dex md5 5b8b77332d6640c3f6eb7abde70f14e7（versionCode 198 / 1.9.156）。"
 }
