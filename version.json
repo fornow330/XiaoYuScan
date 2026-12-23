@@ -1,8 +1,8 @@
 {
-  "versionCode": 195,
-  "versionName": "1.9.153",
-  "downloadUrl": "https://my.feishu.cn/file/J7yfb8skDorMHPxxIKRcBaVS61W",
+  "versionCode": 196,
+  "versionName": "1.9.154",
+  "downloadUrl": "https://my.feishu.cn/file/BbBrbGNQNo4cFUxiTFJcVpxY6he",
   "size": 18207146,
   "date": "2026-12-23",
-  "notes": "1. 转 Excel 导出：CSV 写盘后核对真实字节数，半截文件不再提示「已保存」\n2. PDF 导出：落盘后按字节核对，残缺 PDF 会被删掉并报失败，不再分享出损坏文件\n3. 回收站：页面顶部补充「点一项即可恢复，长按彻底删除」操作说明\n4. 本轮逐行通读 ToolActivity（525 行全文）、Gallery（全文）、MineActivity 1~425、Thumbs（312 行全文）、CameraActivity 300~620、ImageOps 950~1080（导出与压缩）、Tables（119 行全文）、TrashActivity（220 行全文）；逐条比对用户可见文案/数字与真实行为（回收站提示是否说明操作方式、导出成功提示是否与磁盘真实字节一致），本项目为扫描工具无关卡玩法，未发现玩法异常。复核无问题：Gallery 的 saveScoped/saveLegacy 0 字节清理与 IS_PENDING 发布、Thumbs 的 inflight 门闩与磁盘缩略图 tmp+rename、CameraActivity 的帧率退化与挡手判定（按本帧框、按边法线内推）、Tables 的列聚类容差取宽度中位数。\n5. 224 个单测全绿（0 失败 0 错误）、lint 0 Error、正式签名打包 18,207,146 字节、classes.dex md5 112b107623768bfbfbf37140b6ddd1aa（versionCode 195 / 1.9.153）。"
+  "notes": "1. 裁剪页落盘（writeJpeg）：页图写入后按字节核对，半截 JPEG 不再当成功写进文档，避免打开糊图、导出 PDF 整份失败\n2. 导出 PDF 到下载（Android 7~9 回退路径）：复制后核对字节，残缺 PDF 删掉并报保存失败，不再提示「已保存到下载」\n3. 诊断包打包：zip 落盘核对字节，半截包删掉并如实提示「打包失败」，不再弹「已打包 0 KB」让用户去分享一个打不开的文件\n4. 本轮逐行通读 UpdateChecker（127 行全文，含并发查版本与 512KB 上限）、Csv/FileRotation/PageRange/DocSort/Dates 全文、OcrActivity 1~523 全文（选区、导出、私密验证与旋转恢复）、AnnotateActivity 350 行全文（批注落盘、翻页、私密遮罩）、QuadCropView 296 行全文（角点拖动、凸性校验、坐标换算）、LineQuads 215 行全文、Watermark/PdfPrint（页数流式统计）；逐条比对用户可见文案/数字与真实行为。本项目是扫描工具，无关卡/玩法逻辑，未发现玩法异常。\n5. 复核无问题：UpdateChecker 七条线路并发取最大 versionCode 并持锁遍历、响应限 512KB 且先攒字节再整体解码；OcrActivity 的 edited/editedFile 双恢复标记（正文删空也能接回）、私密正文不进 Bundle、exportFile 三条路径均有字节核对；AnnotateActivity 的 drawingPage 闸门与 try/finally 复位、replacePage 返回值检查；QuadCropView 的 getQuad 退化回整幅、拖动自交回退上一位置。\n6. 224 个单测全绿（0 失败 0 错误）、lint 0 Error、正式签名打包 18,207,146 字节、classes.dex md5 921d4436f90217332c0c430b5c5df97b（versionCode 196 / 1.9.154）。"
 }
