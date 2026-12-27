@@ -1,1 +1,7 @@
-{"versionCode":241,"versionName":"1.9.199","downloadUrl":"https://my.feishu.cn/file/D5KobprRFo3gZ5xx2oXcqwfu6xg","size":18363239,"date":"2026-12-27","notes":"本轮是工具页的内存与卡死修复：\n1) 修缺陷（卡死）：工具页五条后台活（保存图片/保存文档/分享图片/分享文档/压缩保存）原来都是自己 loading.show() 起协程、结尾 loading.dismiss()。中间任一步抛异常（MediaStore 写失败、位图已被换图回收、provider 断开）协程就结束，dismiss 那行走不到，屏幕上留个永远转的圈，用户只能退出去重进。Ui.kt 新增 runWithLoading(msg){...}：try/finally 保证三种出口（成功/异常/取消）都一定关掉转圈，工具页五处全部改用它。\n2) 修缺陷（内存）：压缩工具的解码上限原来是 compressMax * 2，“高清 2000”档会先解一张长边 4000 的图——4000×3000 的 ARGB 就是 48MB，再加上缩放副本，低内存机型直接 OOM 报“图片读取失败”。改成 compressMax * 13/10 并夹在 1200..2600：解码只比目标略高，成片质量看不出差别，内存省一半。\n3) 顺手把两处 return@launch 改成 return@runWithLoading，避免在新 lambda 里跳到已不存在的 launch 标签。\n4) 300 项单测全绿、lint 0 error、正式签名 18,363,239 字节、classes.dex md5 66d5e5933c05a0c46ec1579a858fc725（versionCode 241 / 1.9.199）。纯扫描工具，无关卡对局，未发现玩法异常"}
+{"versionCode":242,"versionName":"1.9.200","downloadUrl":"https://my.feishu.cn/file/KMHlbxMm7o5zShx0q3jcHo5v6sc","size":18363491,"date":"2026-12-27","notes":"本轮继续清「异常打挂协程、转圈框留在屏幕上」这条线，四条导出路径全部兜住：
+1) 修缺陷（卡死）：文档详情页「A4 版式」原来直接调 ImageOps.exportPdfA4，没有 runCatching。满盘、页图损坏、几十页连排 OOM 时异常把这个协程打挂，转圈框和屏幕常亮都留在界面上，看着像死机；现在包 runCatching，失败按既有的失败分支删半截 PDF 并提示。
+2) 修缺陷（熄屏）：A4 排版是最慢的一条导出（逐页解码再排版），以前没有屏幕常亮，几十秒中途熄屏会把进程优先级让出去；现已加 setKeepScreenOn，成功/失败/无可用页三条出口都清掉。
+3) 修缺陷（卡死）：微信压缩导出 ImageOps.exportPdfWeChat 同样没兜异常，两档压缩任一失败都会留下永久转圈；已兜住。
+4) 修缺陷（卡死）：文档列表页「合并成一份 PDF」与「合并成一张长图」两处 ImageOps 调用也没兜，异常会让转圈框一直转、批量栏不退；已兜住，并把真实原因带进提示（新增 docs_pdf_fail_reason / docs_long_fail_reason，中英同步 714 条）。
+5) 顺手把合并长图里的 SimpleDateFormat Locale.CHINA 统一成 Locale.getDefault()。
+6) 300 项单测全绿、lint 0 error、正式签名 18,363,491 字节、classes.dex md5 65274aeecd05a4591f9fd2400b86d190（versionCode 242 / 1.9.200）。纯扫描工具，无关卡对局，未发现玩法异常"}
